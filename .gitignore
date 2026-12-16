@@ -1,0 +1,20 @@
+# Dipendenze installate da npm (si rigenerano con "npm install")
+node_modules/
+
+# Cartella generata dalla build (la crea la GitHub Action)
+dist/
+
+# File di sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Log
+npm-debug.log*
+*.log
+
+# Variabili d'ambiente locali
+.env
+.env.*
