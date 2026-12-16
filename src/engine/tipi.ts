@@ -133,6 +133,8 @@ export interface Carta {
 
 /** Regola che decide il finale. Il motore usa la PRIMA regola vera sullo stato finale. */
 export interface RegolaEsito {
+  /** Nome breve e unico del finale: serve per ricordare quali finali sono stati scoperti. */
+  id: string;
   se: Condizione;
   esito: EsitoStoria;
   titolo: string;
@@ -152,6 +154,11 @@ export interface Scenario {
   regoleEsito: RegolaEsito[];
   /** Una sequenza di esempio che porta alla storia più sicura. */
   soluzioneMigliore: string[];
+  /** Regole delle stelle. */
+  stelle: {
+    /** Seconda stella: storia sicura trovata entro questo numero di tentativi. */
+    tentativiMax: number;
+  };
   /** Norme e fonti citate nei testi, da far verificare a un RSPP. */
   fonti?: string[];
 }

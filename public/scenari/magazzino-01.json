@@ -298,30 +298,35 @@
   ],
   "regoleEsito": [
     {
+      "id": "infortunio",
       "se": { "infortunio": true },
       "esito": "infortunio",
       "titolo": "Qualcuno si è fatto male",
       "feedback": "La storia è finita con un infortunio. Guarda le vignette con il timbro rosso: c'era un passaggio che lo avrebbe evitato."
     },
     {
+      "id": "quasi",
       "se": { "quasi": true },
       "esito": "quasi",
       "titolo": "Quasi-incidente!",
       "feedback": "Nessuno si è fatto male, ma per poco. I quasi-incidenti sono campanelli d'allarme: vanno segnalati e analizzati."
     },
     {
+      "id": "incompleta",
       "se": { "carico_spostato": false },
       "esito": "incompleta",
       "titolo": "Il camion è ancora pieno",
       "feedback": "Nessun rischio… ma il lavoro non è stato fatto! Una storia sicura deve anche raggiungere l'obiettivo."
     },
     {
+      "id": "senza-dpi",
       "se": { "dpi": false },
       "esito": "quasi",
       "titolo": "Andata bene… per fortuna",
       "feedback": "Il camion è scarico e nessuno si è fatto male, ma Luca ha lavorato senza DPI. È andata bene solo per caso."
     },
     {
+      "id": "sicura",
       "se": {},
       "esito": "sicura",
       "titolo": "Storia sicura!",
@@ -329,6 +334,7 @@
     }
   ],
   "soluzioneMigliore": ["dpi", "delimita", "sara", "muletto"],
+  "stelle": { "tentativiMax": 4 },
   "fonti": [
     "D.Lgs. 81/2008, Titolo III, Capo II: uso dei dispositivi di protezione individuale",
     "D.Lgs. 81/2008, art. 73: formazione e abilitazione per le attrezzature che richiedono conoscenze particolari",

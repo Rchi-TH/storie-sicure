@@ -95,6 +95,47 @@ body {
   flex: none;
 }
 
+/* ---------- Taccuino dei progressi (stelle, tentativi, finali) ---------- */
+
+.taccuino {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1.6rem;
+  margin: -0.4rem 0 1rem;
+  font-size: 0.95rem;
+}
+
+.taccuino .gruppo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.taccuino svg {
+  display: block;
+}
+
+.etichetta-taccuino,
+.tentativi {
+  font-style: italic;
+  color: var(--inchiostro-chiaro);
+}
+
+.tentativi strong {
+  font-style: normal;
+  color: var(--inchiostro);
+}
+
+.etichetta-taccuino {
+  margin-right: 0.2rem;
+}
+
+.medaglione.appena svg {
+  animation: timbro 500ms ease-out both;
+}
+
 /* ---------- Vignette ---------- */
 
 .striscia {
@@ -311,6 +352,143 @@ body {
   box-shadow: 0 1px 0 var(--inchiostro);
 }
 
+.nastro {
+  display: inline-block;
+  margin: 0 0 0.5rem;
+  padding: 0.15rem 0.8rem;
+  background: var(--giallo);
+  border: 2px solid var(--inchiostro);
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transform: rotate(-2deg);
+  animation: timbro 450ms ease-out both;
+}
+
+.suggerimento {
+  font-style: italic;
+  color: var(--inchiostro-chiaro);
+}
+
+/* ---------- Festa (storia sicura trovata) ---------- */
+
+.festa {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(70, 45, 40, 0.45);
+  animation: dissolvenza 300ms ease-out both;
+}
+
+.festa[hidden] {
+  display: none;
+}
+
+.festa-finestra {
+  width: min(100%, 40rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  padding: 1.2rem 1.4rem 1.4rem;
+  background-color: var(--pergamena);
+  background-image: inherit;
+  border: 4px solid var(--inchiostro);
+  border-radius: 18px 10px 20px 12px;
+  box-shadow: 0 18px 40px rgba(60, 35, 30, 0.35);
+  text-align: center;
+  animation: entra-finestra 450ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+
+.festa-finestra h2 {
+  margin: 0 0 0.6rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.festa-scena {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.coriandolo {
+  animation: coriandolo 1600ms ease-in both;
+  animation-delay: calc(var(--i) * 30ms);
+}
+
+.festa-stelle {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin: 1rem 0 0.4rem;
+  padding: 0;
+}
+
+.festa-stelle li {
+  flex: 1;
+  max-width: 11rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.85rem;
+  line-height: 1.3;
+}
+
+.festa-stelle li.presa svg {
+  animation: stella 600ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  animation-delay: calc(400ms + var(--i) * 350ms);
+}
+
+.festa-stelle li.mancante {
+  color: var(--inchiostro-chiaro);
+}
+
+.festa-messaggio {
+  margin: 0.8rem auto 0;
+  max-width: 32rem;
+}
+
+.festa-pulsanti {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem 1rem;
+}
+
+.pulsante.principale {
+  background: var(--verde);
+  color: #fff;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+.pulsante.secondario {
+  font-weight: 400;
+  font-size: 0.9rem;
+  border-width: 2px;
+  box-shadow: none;
+  background: transparent;
+}
+
+@keyframes entra-finestra {
+  from { opacity: 0; transform: translateY(30px) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes stella {
+  from { opacity: 0; transform: scale(0.2) rotate(-60deg); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes coriandolo {
+  from { opacity: 0; translate: 0 -120px; }
+  20% { opacity: 1; }
+  to { opacity: 1; translate: 0 0; }
+}
+
 .piede {
   margin-top: 2.2rem;
   padding-top: 0.75rem;
@@ -328,6 +506,13 @@ body {
   .mazzo { gap: 0.6rem 0.8rem; }
   .carta { width: 5.6rem; }
   .etichetta { font-size: 0.85rem; }
+  .taccuino { gap: 0.3rem 1rem; font-size: 0.85rem; }
+  .taccuino .gruppo:first-child svg { width: 24px; height: 24px; }
+  .taccuino .medaglione svg { width: 26px; height: 26px; }
+  .festa-finestra { padding: 0.9rem; }
+  .festa-finestra h2 { font-size: 1.4rem; }
+  .festa-stelle { gap: 0.4rem; }
+  .festa-stelle li { font-size: 0.75rem; }
 }
 
 /* Rispetta chi ha disattivato le animazioni nel sistema operativo */
