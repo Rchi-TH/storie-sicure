@@ -1,0 +1,83 @@
+/* Palette di base (pastello + accenti sicurezza/pericolo).
+   In M5 questi valori arriveranno dal file di configurazione aziendale. */
+:root {
+  --carta: #fbf6ec;        /* sfondo "foglio" */
+  --inchiostro: #3b3a4a;   /* testo e linee */
+  --pastello-blu: #cfe3f2;
+  --pastello-rosa: #f6d6d0;
+  --sicuro: #4caf7a;       /* verde sicurezza */
+  --pericolo: #f2c230;     /* giallo segnaletica */
+  --infortunio: #e0584f;   /* rosso */
+
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  color: var(--inchiostro);
+  background: var(--carta);
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.hello {
+  max-width: 34rem;
+  text-align: center;
+}
+
+/* Cornice della vignetta: disegnata in SVG, qui solo dimensioni */
+.vignetta {
+  width: min(100%, 22rem);
+  height: auto;
+  display: block;
+  margin: 0 auto 1.25rem;
+}
+
+h1 {
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  margin: 0 0 0.25rem;
+  letter-spacing: 0.02em;
+}
+
+.sottotitolo {
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+}
+
+.nota {
+  font-size: 0.85rem;
+  opacity: 0.75;
+  border-top: 2px dashed var(--pericolo);
+  padding-top: 0.75rem;
+}
+
+.versione {
+  font-size: 0.75rem;
+  opacity: 0.5;
+  margin-top: 1rem;
+}
+
+/* Piccola animazione del casco: entra "rimbalzando" */
+.casco {
+  transform-origin: 160px 120px;
+  animation: rimbalzo 900ms ease-out both;
+}
+
+@keyframes rimbalzo {
+  0% { transform: translateY(-60px); opacity: 0; }
+  60% { transform: translateY(6px); opacity: 1; }
+  80% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+/* Rispetta chi ha disattivato le animazioni nel sistema operativo */
+@media (prefers-reduced-motion: reduce) {
+  .casco { animation: none; }
+}

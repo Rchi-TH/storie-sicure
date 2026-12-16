@@ -1,0 +1,16 @@
+{
+  "name": "storie-sicure",
+  "private": true,
+  "version": "0.0.1",
+  "description": "Puzzle narrativo a vignette sulla sicurezza sul lavoro",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
