@@ -8,37 +8,75 @@ Un puzzle narrativo a vignette sulla sicurezza sul lavoro: componi la storia sce
 
 ## Stato
 
-Milestone attuale: **M0** — progetto Vite + TypeScript e deploy automatico su GitHub Pages. Vedi [ROADMAP.md](ROADMAP.md).
+Milestone attuale: **M2, grafica illustrata**. Il primo livello, "Il camion delle 8" (magazzino), è giocabile con vignette disegnate e carte senza testo. Vedi [ROADMAP.md](ROADMAP.md).
 
-## Requisiti
+## Come si gioca
 
-- [Node.js](https://nodejs.org/) 22 o superiore (consigliato 24 LTS)
-- Git
+Trascina le carte nelle vignette, oppure toccale. Ogni vignetta si disegna in base a quello che è successo nelle vignette precedenti: espressioni, fumetti con simboli e un timbro nell'angolo (✔ verde, ⚠ giallo, ✖ rosso) raccontano la storia senza parole. Quando tutte le vignette sono piene, scopri come finisce la storia e cosa si può imparare.
 
-## Avvio in locale
+## Come modificare un livello (senza programmare)
+
+I livelli sono file di testo nella cartella `public/scenari/`. Su GitHub apri il file, clicca la matita ✏️, cambia i testi tra virgolette e salva con **Commit changes**. Dopo un paio di minuti il sito si aggiorna da solo.
+
+Le parti principali di un livello:
+
+- **titolo**, **obiettivo**: cosa vede il giocatore in alto.
+- **statoIniziale**: gli "interruttori" della situazione all'inizio (es. `"dpi": false` = nessuno indossa i DPI).
+- **personaggi**: l'aspetto di ogni personaggio (pelle, capelli, colori dei vestiti). Si possono cambiare liberamente.
+- **carte**: ogni carta ha un `titolo` (il nome completo, letto dai lettori di schermo), un'`etichetta` (la parolina sotto la carta), un `aspetto` (badge con ritratto o tessera con icona), un `testo` (cosa succede di solito), degli `effetti` (quali interruttori accende o spegne) e delle `reazioni` ("**se** la situazione è questa, **allora** succede quest'altro"). Vale la prima reazione vera.
+- **scena**: in ogni carta e in ogni reazione dice cosa disegnare nella vignetta, cioè quali pezzi del kit usare e dove (persona, carrello, camion, pallet, transenna, cartello, fumetto con simbolo…).
+- **regoleEsito**: decidono il finale guardando gli interruttori alla fine. Vale la prima regola vera, quindi l'ultima con `"se": {}` è il finale "di riserva".
+- **fonti**: le norme citate, da far verificare a un RSPP.
+
+## Come inserire illustrazioni vere (jpg, png, webp)
+
+Ogni scena e ogni carta può mostrare un'illustrazione al posto del disegno del kit:
+
+1. Carica l'immagine su GitHub nella cartella `public/assets/illustrazioni/`.
+2. Nel file del livello, accanto alla `scena` che vuoi sostituire, aggiungi per esempio `"immagine": "assets/illustrazioni/sara-carrello.jpg",`. Per una carta, scrivi `"immagine"` dentro `aspetto`.
+3. Salva: se l'immagine c'è, il gioco usa quella; se togli la riga, torna il disegno del kit.
+
+Misure consigliate:
+
+| Cosa | Proporzioni | Misura consigliata | Formato |
+|---|---|---|---|
+| Vignetta | 10 : 11 (quasi quadrata, un po' più alta) | 900 × 990 px | jpg o webp, sotto i 200 KB |
+| Carta | 118 : 130 | 354 × 390 px | png o webp con sfondo trasparente |
+
+Il bordo della vignetta e il timbro con l'esito vengono aggiunti dal gioco: l'illustrazione non deve averli. Se le proporzioni non coincidono, l'immagine viene ritagliata ai bordi.
+
+Se un file contiene un errore, il gioco mostra un messaggio in italiano che spiega cosa non va.
+
+## Per sviluppatori
+
+Requisiti: [Node.js](https://nodejs.org/) 22 o più recente.
 
 ```bash
 npm install      # installa le dipendenze (solo la prima volta)
-npm run dev      # avvia il server di sviluppo su http://localhost:5173
+npm run dev      # server di sviluppo su http://localhost:5173
 npm run build    # controlla i tipi e crea la versione finale in dist/
-npm run preview  # prova in locale la versione di dist/
 ```
 
 ## Struttura
 
 ```
 src/
-  main.ts         punto di ingresso
-  style.css       stili globali e palette
-  engine/         motore a stati (M1)
-  ui/             vignette, carte, drag & drop (M1)
-  scenes/         schermate: menu, livello, finale (M2+)
+  main.ts                 punto di ingresso: carica il livello e monta il tavolo
+  style.css               stili globali e palette
+  engine/tipi.ts          com'è fatto uno scenario
+  engine/motore.ts        motore a stati: calcola la storia vignetta per vignetta
+  engine/caricaScenario.ts scarica e controlla i file JSON
+  disegni/kit.ts          kit di disegno: personaggi, oggetti, fumetti, simboli (SVG)
+  disegni/scena.ts        compone le scene e le carte; usa le immagini se presenti
+  ui/tavolo.ts            vignette, mazzo e finale
+  ui/trascina.ts          trascinamento con mouse, dito e tastiera
 public/
-  scenari/        livelli in JSON, modificabili senza toccare il codice (M1+)
-  assets/         immagini SVG
+  scenari/                livelli in JSON
+  assets/font/            carattere Bitter (licenza libera SIL OFL)
+  assets/illustrazioni/   illustrazioni jpg/png/webp (facoltative)
 .github/workflows/deploy.yml   pubblicazione automatica su GitHub Pages
 ```
 
 ## Pubblicazione
 
-Ogni `git push` sul ramo `main` avvia la GitHub Action che compila il progetto e lo pubblica su GitHub Pages all'indirizzo `https://<utente>.github.io/<nome-repo>/`.
+Ogni modifica caricata sul ramo `main` avvia la GitHub Action, che compila il progetto e lo pubblica su `https://<utente>.github.io/<nome-repo>/`.

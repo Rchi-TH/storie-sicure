@@ -1,0 +1,339 @@
+{
+  "id": "magazzino-01",
+  "titolo": "Il camion delle 8",
+  "obiettivo": "Scarica il camion senza che nessuno si faccia male",
+  "ambientazione": "magazzino",
+  "vignette": 4,
+  "statoIniziale": {
+    "dpi": false,
+    "area_delimitata": false,
+    "carrellista_abilitato": false,
+    "fretta": false,
+    "carico_spostato": false
+  },
+  "personaggi": {
+    "luca": {
+      "pelle": "#9c6440",
+      "capelli": "ricci",
+      "coloreCapelli": "#3b2a2a",
+      "maglia": "#7d9fb8",
+      "pantaloni": "#5f7187",
+      "dpiFlag": "dpi"
+    },
+    "sara": {
+      "pelle": "#f0c7a2",
+      "capelli": "coda",
+      "coloreCapelli": "#c9643b",
+      "maglia": "#79b38a",
+      "pantaloni": "#55606e",
+      "dpiSempre": true
+    },
+    "capo": {
+      "pelle": "#e5b38d",
+      "capelli": "corti",
+      "coloreCapelli": "#cfc6c0",
+      "maglia": "#e9d7b9",
+      "pantaloni": "#6d5a5a",
+      "baffi": true
+    },
+    "collega": {
+      "pelle": "#d9a37e",
+      "capelli": "corti",
+      "coloreCapelli": "#2f2626",
+      "maglia": "#c98f8f",
+      "pantaloni": "#5c5470"
+    }
+  },
+  "carte": [
+    {
+      "id": "dpi",
+      "tipo": "azione",
+      "titolo": "Luca indossa i DPI",
+      "etichetta": "DPI",
+      "aspetto": { "forma": "tessera", "icona": "dpi" },
+      "testo": "Luca indossa scarpe antinfortunistiche, guanti, casco e gilet ad alta visibilità. Pronto!",
+      "esito": "ok",
+      "effetti": { "dpi": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "persona", "chi": "luca", "x": 150, "scala": 1.15, "posa": "su", "espressione": "felice" },
+          { "pezzo": "segni", "simbolo": "gioia", "x": 150, "y": 170 },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 225, "y": 135 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "carico_spostato": true },
+          "testo": "Luca indossa i DPI… ma il camion è già scarico. Troppo tardi!",
+          "esito": "neutro",
+          "effetti": { "dpi": false },
+          "lezione": "I DPI (Dispositivi di Protezione Individuale) si indossano PRIMA di iniziare il lavoro, non dopo.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "pallet", "x": 16 },
+              { "pezzo": "persona", "chi": "luca", "x": 196, "dpi": true, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 250, "y": 125 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "delimita",
+      "tipo": "azione",
+      "titolo": "Delimita l'area di scarico",
+      "etichetta": "area",
+      "aspetto": { "forma": "tessera", "icona": "transenna" },
+      "testo": "Luca chiude l'area di scarico con nastro bianco e rosso e un cartello di pericolo.",
+      "esito": "ok",
+      "effetti": { "area_delimitata": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "transenna", "x": 30, "x2": 200 },
+          { "pezzo": "cartello", "x": 252 },
+          { "pezzo": "persona", "chi": "luca", "x": 118, "scala": 0.95, "espressione": "contento" }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "carico_spostato": true },
+          "testo": "Luca delimita l'area… quando lo scarico è già finito.",
+          "esito": "neutro",
+          "effetti": { "area_delimitata": false },
+          "lezione": "L'area di lavoro va delimitata e segnalata prima che inizino le manovre.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "transenna", "x": 24, "x2": 150 },
+              { "pezzo": "pallet", "x": 180 },
+              { "pezzo": "persona", "chi": "luca", "x": 88, "scala": 0.9, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 135, "y": 118 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "sara",
+      "tipo": "personaggio",
+      "titolo": "Arriva Sara, carrellista abilitata",
+      "etichetta": "Sara",
+      "aspetto": { "forma": "badge", "chi": "sara" },
+      "testo": "Sara è abilitata alla guida del carrello elevatore. Prima di partire controlla freni, forche e clacson.",
+      "esito": "ok",
+      "effetti": { "carrellista_abilitato": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "carrello", "x": 205 },
+          { "pezzo": "persona", "chi": "sara", "x": 85, "posa": "su", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "chiave", "x": 150, "y": 118 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "carico_spostato": true },
+          "testo": "Sara arriva puntuale… ma il carico è già a terra.",
+          "esito": "neutro",
+          "scena": {
+            "elementi": [
+              { "pezzo": "pallet", "x": 175 },
+              { "pezzo": "persona", "chi": "sara", "x": 95, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 150, "y": 115 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "fretta",
+      "tipo": "scena",
+      "titolo": "Il capo mette fretta",
+      "etichetta": "capo",
+      "aspetto": { "forma": "badge", "chi": "capo", "icona": "orologio" },
+      "testo": "Il capo arriva agitato: il camion deve ripartire tra dieci minuti!",
+      "esito": "neutro",
+      "effetti": { "fretta": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "camion", "x": -70 },
+          { "pezzo": "persona", "chi": "capo", "x": 158, "scala": 1.1, "posa": "su", "espressione": "arrabbiato" },
+          { "pezzo": "segni", "simbolo": "agitazione", "x": 158, "y": 98 },
+          { "pezzo": "fumetto", "simbolo": "orologio", "x": 238, "y": 125 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "carico_spostato": true },
+          "testo": "Il capo arriva di corsa… ma il camion è già scarico. Tutti tranquilli!",
+          "esito": "ok",
+          "effetti": { "fretta": false },
+          "scena": {
+            "elementi": [
+              { "pezzo": "pallet", "x": 16 },
+              { "pezzo": "persona", "chi": "capo", "x": 192, "espressione": "felice" },
+              { "pezzo": "fumetto", "simbolo": "spunta", "x": 245, "y": 122 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "muletto",
+      "tipo": "azione",
+      "titolo": "Scarica con il carrello elevatore",
+      "etichetta": "carrello",
+      "aspetto": { "forma": "tessera", "icona": "carrello" },
+      "testo": "Sara scarica i pallet con calma, dentro l'area delimitata. Lavoro pulito!",
+      "esito": "ok",
+      "effetti": { "carico_spostato": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "camion", "x": -40 },
+          { "pezzo": "cartello", "x": 282, "scala": 0.6 },
+          { "pezzo": "carrello", "x": 205, "carico": true, "chi": "sara", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "cuore", "x": 228, "y": 78 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "carico_spostato": true },
+          "testo": "Il camion è già vuoto: il carrello elevatore resta parcheggiato.",
+          "esito": "neutro",
+          "scena": {
+            "elementi": [
+              { "pezzo": "carrello", "x": 190 },
+              { "pezzo": "fumetto", "simbolo": "zzz", "x": 120, "y": 120 }
+            ]
+          }
+        },
+        {
+          "se": { "carrellista_abilitato": false },
+          "testo": "Nessun carrellista in vista: Luca prova a guidare lui, senza abilitazione. Il pallet si inclina e cade… ahi!",
+          "esito": "infortunio",
+          "lezione": "Il carrello elevatore lo guida solo chi ha fatto la formazione specifica ed è abilitato (art. 73 D.Lgs. 81/2008 e Accordo Stato-Regioni del 17 aprile 2025).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "camion", "x": -60 },
+              { "pezzo": "carrello", "x": 215, "carico": true, "inclinato": true, "chi": "luca", "espressione": "preoccupato" },
+              { "pezzo": "botta", "x": 90, "y": 250 },
+              { "pezzo": "fumetto", "simbolo": "ahi", "x": 240, "y": 78 }
+            ]
+          }
+        },
+        {
+          "se": { "fretta": true },
+          "testo": "Per la fretta Sara accelera: il pallet oscilla e sfiora uno scaffale. Che spavento!",
+          "esito": "quasi",
+          "lezione": "La fretta è un fattore di rischio: i tempi vanno organizzati senza saltare le procedure di sicurezza.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "carrello", "x": 205, "carico": true, "inclinato": true, "chi": "sara", "espressione": "preoccupato" },
+              { "pezzo": "segni", "simbolo": "movimento", "x": 130, "y": 150 },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 236, "y": 78 }
+            ]
+          }
+        },
+        {
+          "se": { "area_delimitata": false },
+          "testo": "Mentre Sara manovra, un collega attraversa l'area di scarico. Frenata appena in tempo!",
+          "esito": "quasi",
+          "lezione": "Durante le manovre dei carrelli l'area va delimitata e segnalata, così nessuno entra per sbaglio.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "carrello", "x": 225, "carico": true, "chi": "sara", "espressione": "preoccupato" },
+              { "pezzo": "persona", "chi": "collega", "x": 62, "scala": 0.85, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 100, "y": 148 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "a_mano",
+      "tipo": "azione",
+      "titolo": "Scarica a mano gli scatoloni pesanti",
+      "etichetta": "a mano",
+      "aspetto": { "forma": "tessera", "icona": "scatola" },
+      "testo": "Luca solleva gli scatoloni pesanti uno a uno. Ce la fa, ma la schiena protesta: che fatica!",
+      "esito": "quasi",
+      "effetti": { "carico_spostato": true },
+      "lezione": "Per i carichi pesanti si usano ausili meccanici: la movimentazione manuale va evitata o ridotta (D.Lgs. 81/2008, Titolo VI).",
+      "scena": {
+        "elementi": [
+          { "pezzo": "camion", "x": -70 },
+          { "pezzo": "persona", "chi": "luca", "x": 160, "posa": "porta", "espressione": "preoccupato" },
+          { "pezzo": "segni", "simbolo": "sudore", "x": 205, "y": 150 },
+          { "pezzo": "fumetto", "simbolo": "attenzione", "x": 240, "y": 125 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "carico_spostato": true },
+          "testo": "Non è rimasto niente da sollevare.",
+          "esito": "neutro",
+          "scena": {
+            "elementi": [
+              { "pezzo": "pallet", "x": 175 },
+              { "pezzo": "persona", "chi": "luca", "x": 100, "espressione": "contento" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 155, "y": 120 }
+            ]
+          }
+        },
+        {
+          "se": { "dpi": false },
+          "testo": "Senza guanti la presa scivola: lo scatolone cade sul piede di Luca. Ahi!",
+          "esito": "infortunio",
+          "lezione": "Scarpe antinfortunistiche e guanti proteggono da urti, schiacciamenti e tagli (D.Lgs. 81/2008, Titolo III, Capo II).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "camion", "x": -80 },
+              { "pezzo": "persona", "chi": "luca", "x": 140, "espressione": "preoccupato" },
+              { "pezzo": "scatola", "x": 150, "y": 296 },
+              { "pezzo": "botta", "x": 200, "y": 262 },
+              { "pezzo": "fumetto", "simbolo": "ahi", "x": 222, "y": 122 }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "regoleEsito": [
+    {
+      "se": { "infortunio": true },
+      "esito": "infortunio",
+      "titolo": "Qualcuno si è fatto male",
+      "feedback": "La storia è finita con un infortunio. Guarda le vignette con il timbro rosso: c'era un passaggio che lo avrebbe evitato."
+    },
+    {
+      "se": { "quasi": true },
+      "esito": "quasi",
+      "titolo": "Quasi-incidente!",
+      "feedback": "Nessuno si è fatto male, ma per poco. I quasi-incidenti sono campanelli d'allarme: vanno segnalati e analizzati."
+    },
+    {
+      "se": { "carico_spostato": false },
+      "esito": "incompleta",
+      "titolo": "Il camion è ancora pieno",
+      "feedback": "Nessun rischio… ma il lavoro non è stato fatto! Una storia sicura deve anche raggiungere l'obiettivo."
+    },
+    {
+      "se": { "dpi": false },
+      "esito": "quasi",
+      "titolo": "Andata bene… per fortuna",
+      "feedback": "Il camion è scarico e nessuno si è fatto male, ma Luca ha lavorato senza DPI. È andata bene solo per caso."
+    },
+    {
+      "se": {},
+      "esito": "sicura",
+      "titolo": "Storia sicura!",
+      "feedback": "DPI indossati, area delimitata, carrellista abilitata e niente fretta: il camion è scarico e tutti tornano a casa sani e salvi."
+    }
+  ],
+  "soluzioneMigliore": ["dpi", "delimita", "sara", "muletto"],
+  "fonti": [
+    "D.Lgs. 81/2008, Titolo III, Capo II: uso dei dispositivi di protezione individuale",
+    "D.Lgs. 81/2008, art. 73: formazione e abilitazione per le attrezzature che richiedono conoscenze particolari",
+    "Accordo Stato-Regioni 17 aprile 2025 (Rep. atti n. 59/CSR, GU n. 119 del 24/05/2025): corso per carrelli elevatori",
+    "D.Lgs. 81/2008, Titolo V: segnaletica di sicurezza",
+    "D.Lgs. 81/2008, Titolo VI: movimentazione manuale dei carichi"
+  ]
+}
