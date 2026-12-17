@@ -299,6 +299,7 @@
   "regoleEsito": [
     {
       "id": "infortunio",
+      "obiettivo": "…ma qualcuno si fa male",
       "se": { "infortunio": true },
       "esito": "infortunio",
       "titolo": "Qualcuno si è fatto male",
@@ -306,6 +307,7 @@
     },
     {
       "id": "quasi",
+      "obiettivo": "…ma per poco non succede un incidente",
       "se": { "quasi": true },
       "esito": "quasi",
       "titolo": "Quasi-incidente!",
@@ -313,6 +315,7 @@
     },
     {
       "id": "incompleta",
+      "obiettivo": "…ma il camion resta pieno",
       "se": { "carico_spostato": false },
       "esito": "incompleta",
       "titolo": "Il camion è ancora pieno",
@@ -320,6 +323,7 @@
     },
     {
       "id": "senza-dpi",
+      "obiettivo": "…ma Luca lavora senza DPI",
       "se": { "dpi": false },
       "esito": "quasi",
       "titolo": "Andata bene… per fortuna",
@@ -327,6 +331,7 @@
     },
     {
       "id": "sicura",
+      "obiettivo": "…e tutti tornano a casa sani e salvi",
       "se": {},
       "esito": "sicura",
       "titolo": "Storia sicura!",
@@ -334,7 +339,6 @@
     }
   ],
   "soluzioneMigliore": ["dpi", "delimita", "sara", "muletto"],
-  "stelle": { "tentativiMax": 4 },
   "fonti": [
     "D.Lgs. 81/2008, Titolo III, Capo II: uso dei dispositivi di protezione individuale",
     "D.Lgs. 81/2008, art. 73: formazione e abilitazione per le attrezzature che richiedono conoscenze particolari",

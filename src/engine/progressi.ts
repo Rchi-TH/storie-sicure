@@ -1,9 +1,7 @@
-// Progressi del giocatore: tentativi, finali scoperti, stelle.
+// Progressi del giocatore: tentativi e finali scoperti (cioè obiettivi raggiunti).
 // Si salvano nel browser (localStorage), sempre dentro try/catch:
 // in navigazione privata o con la memoria piena il salvataggio può fallire,
 // e in quel caso il gioco funziona lo stesso, solo senza ricordare i progressi.
-
-import type { Scenario } from './tipi';
 
 export interface Progressi {
   /** Quante storie complete diverse ha composto il giocatore. */
@@ -50,17 +48,4 @@ export function azzeraProgressi(idScenario: string): void {
   } catch {
     // niente da fare
   }
-}
-
-/**
- * Le tre stelle del livello.
- * 1ª: hai trovato la storia sicura.
- * 2ª: l'hai trovata entro il numero di tentativi indicato nello scenario.
- * 3ª: hai scoperto tutti i finali (anche quelli brutti: servono a capire i rischi).
- */
-export function calcolaStelle(scenario: Scenario, p: Progressi): [boolean, boolean, boolean] {
-  const prima = p.sicuraAlTentativo !== null;
-  const seconda = prima && p.sicuraAlTentativo! <= scenario.stelle.tentativiMax;
-  const terza = scenario.regoleEsito.every((r) => p.finali.includes(r.id));
-  return [prima, seconda, terza];
 }

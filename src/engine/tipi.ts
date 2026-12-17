@@ -139,6 +139,11 @@ export interface RegolaEsito {
   esito: EsitoStoria;
   titolo: string;
   feedback: string;
+  /**
+   * L'obiettivo scritto, come continuazione dell'obiettivo principale
+   * (es. "…ma per poco non succede un incidente"). Compare sotto il titolo del livello.
+   */
+  obiettivo: string;
 }
 
 export interface Scenario {
@@ -154,11 +159,6 @@ export interface Scenario {
   regoleEsito: RegolaEsito[];
   /** Una sequenza di esempio che porta alla storia più sicura. */
   soluzioneMigliore: string[];
-  /** Regole delle stelle. */
-  stelle: {
-    /** Seconda stella: storia sicura trovata entro questo numero di tentativi. */
-    tentativiMax: number;
-  };
   /** Norme e fonti citate nei testi, da far verificare a un RSPP. */
   fonti?: string[];
 }

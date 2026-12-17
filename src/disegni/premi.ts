@@ -1,20 +1,36 @@
-// Disegni per punteggio e finale: stelle, medaglioni dei finali, scena della festa.
+// Disegni per obiettivi e finale: casella, pallini, medaglioni dei finali, scena della festa.
 
 import type { EsitoStoria, Personaggio } from '../engine/tipi';
 import { COLORI, INK, SIMBOLI, fumetto, persona, segni } from './kit';
 
-/** Stella a cinque punte. piena = guadagnata. */
-export function stella(piena: boolean, dimensione = 40): string {
-  const punti = Array.from({ length: 10 }, (_, i) => {
-    const angolo = (Math.PI / 5) * i - Math.PI / 2;
-    const r = i % 2 === 0 ? 19 : 8.5;
-    return `${(Math.cos(angolo) * r).toFixed(1)},${(Math.sin(angolo) * r).toFixed(1)}`;
-  }).join(' ');
+/**
+ * Casella dell'obiettivo principale: un portablocco con la casella da spuntare.
+ * fatta = obiettivo raggiunto (spunta verde).
+ */
+export function casella(fatta: boolean): string {
   return `
-  <svg viewBox="-24 -24 48 48" width="${dimensione}" height="${dimensione}" aria-hidden="true">
-    <polygon points="${punti}" fill="${piena ? COLORI.casco : 'rgba(255,250,240,0.5)'}"
-             stroke="${INK}" stroke-width="3" stroke-linejoin="round" ${piena ? '' : 'opacity="0.55"'}/>
-    ${piena ? '<path d="M-6 -6 l3 -5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>' : ''}
+  <svg viewBox="0 0 42 48" class="casella ${fatta ? 'fatta' : ''}" aria-hidden="true">
+    <rect x="3" y="6" width="36" height="40" rx="5" fill="#f7ecd6" stroke="${INK}" stroke-width="3"/>
+    <rect x="13" y="2" width="16" height="9" rx="3" fill="#c99a6a" stroke="${INK}" stroke-width="3"/>
+    <rect x="11" y="20" width="20" height="18" rx="3" fill="${fatta ? '#e3efdf' : 'none'}" stroke="${INK}" stroke-width="3"/>
+    ${fatta ? `<path class="spunta" d="M13 28 l6 6 l14 -16" fill="none" stroke="${COLORI.verde}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+  </svg>`;
+}
+
+/** Colore del pallino pieno per ogni tipo di finale. */
+const COLORE_PALLINO: Record<EsitoStoria, string> = {
+  sicura: COLORI.verde,
+  quasi: COLORI.casco,
+  infortunio: COLORI.rosso,
+  incompleta: '#b7a99a',
+};
+
+/** Pallino di un obiettivo secondario: anello vuoto se da raggiungere, pieno se raggiunto. */
+export function pallino(esito: EsitoStoria, raggiunto: boolean): string {
+  return `
+  <svg viewBox="-12 -12 24 24" class="pallino" aria-hidden="true">
+    <circle r="9.5" fill="${COLORI.crema}" stroke="${INK}" stroke-width="2.5"/>
+    ${raggiunto ? `<circle r="5" fill="${COLORE_PALLINO[esito]}" stroke="${INK}" stroke-width="1.5"/>` : ''}
   </svg>`;
 }
 

@@ -63,6 +63,7 @@ function validaScenario(dati: unknown, nomeFile: string): Scenario {
     if (!regola.id) problemi.push(`il finale "${regola.titolo}" non ha "id"`);
     else if (idFinali.has(regola.id)) problemi.push(`l'id di finale "${regola.id}" è usato due volte`);
     else idFinali.add(regola.id);
+    if (!regola.obiettivo) problemi.push(`il finale "${regola.id}" non ha "obiettivo" (la frase scritta sotto il titolo)`);
   }
   if (!s.regoleEsito?.some((r) => r.esito === 'sicura')) {
     problemi.push('serve almeno un finale con "esito": "sicura"');
@@ -79,6 +80,5 @@ function validaScenario(dati: unknown, nomeFile: string): Scenario {
     personaggi: {},
     soluzioneMigliore: [],
     ...s,
-    stelle: { tentativiMax: 4, ...s.stelle },
   } as Scenario;
 }

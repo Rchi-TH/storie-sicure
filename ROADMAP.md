@@ -2,14 +2,14 @@
 
 Legenda: ✅ fatto · 🔨 in corso · ⏳ da fare
 
-> Ordine cambiato il 17/12/2026: la grafica illustrata è stata anticipata prima di stelle e punteggi.
+> Ordine cambiato il 17/12/2026: la grafica illustrata è stata anticipata prima di obiettivi e finali.
 
 | | Milestone | Contenuto |
 |---|---|---|
 | ✅ | **M0** | Setup repo, Vite + TypeScript, deploy su GitHub Pages con pagina "Hello" |
 | ✅ | **M1** | Motore a stati + un livello JSON + vignette e carte drag & drop |
 | ✅ | **M2** | Grafica illustrata: kit SVG, vignette senza testo, carte illustrate, animazioni, doppio binario immagini |
-| 🔨 | **M3** | Stelle, tentativi, finali da scoprire, festa illustrata, salvataggio progressi del livello |
+| 🔨 | **M3** | Obiettivi scritti, finali da scoprire, finale in finestra pop-up, festa illustrata, salvataggio progressi |
 | ⏳ | M4 | 5 livelli in ambientazioni diverse, menu di selezione, salvataggio progressi |
 | ⏳ | M5 | Personalizzazione aziendale (tema, logo, testi) tramite file di configurazione |
 | ⏳ | M6 | Editor di scenari nel browser con esportazione JSON |
@@ -32,12 +32,12 @@ Legenda: ✅ fatto · 🔨 in corso · ⏳ da fare
 ## M3 — checklist
 
 - [x] Progressi salvati nel browser (`src/engine/progressi.ts`, localStorage sempre in try/catch)
-- [x] Tentativi: ogni storia completa diversa dalla precedente
-- [x] Finali con `id`; medaglioni dei finali sotto il titolo, "Nuovo finale scoperto!" nel riquadro finale
-- [x] 3 stelle: storia sicura · entro `stelle.tentativiMax` tentativi · tutti i finali
-- [x] Festa illustrata con tutti i personaggi del livello, coriandoli, stelle animate e spiegazione di ogni stella
-- [x] "Azzera i progressi" con conferma in due tocchi; Esc o clic fuori chiudono la festa
-- [x] Provato: partita completa, ricarica della pagina, 3 stelle, telefono
+- [x] Obiettivi scritti al posto di stelle e "?": obiettivo principale con casella + finali come frasi brevi ("…ma qualcuno si fa male") con pallino
+- [x] Ogni finale nel JSON ha `id` e `obiettivo`
+- [x] Finale in una finestra pop-up per ogni storia completa: festa se sicura, altrimenti spiegazione e lezioni
+- [x] "Rileggi il finale" e "Svuota le vignette" sotto le vignette; Esc, × o clic fuori chiudono la finestra
+- [x] "Azzera i progressi" in fondo alla pagina, con conferma in due tocchi
+- [x] Provato: partita completa, ricarica della pagina, telefono
 - [ ] Caricato su GitHub e verificato online
 
 ## Decisioni prese
@@ -52,5 +52,6 @@ Legenda: ✅ fatto · 🔨 in corso · ⏳ da fare
 - Direzione artistica: carta invecchiata, palette calda polverosa, linee marrone-prugna spesse e morbide, retino da fumetto, cornici irregolari. Ispirazione d'atmosfera, nessun elemento copiato.
 - Racconto senza testo nelle vignette: disegni, espressioni, fumetti con simboli. Le lezioni educative restano scritte nel finale.
 - Carte personaggio = badge aziendali con ritratto; azioni e scene = tessere con pittogramma.
-- La terza stella premia chi scopre tutti i finali, anche quelli con infortunio: esplorare le conseguenze fa parte dell'apprendimento.
+- (18/12/2026) Niente stelle: obiettivi scritti, più chiari sul compito da svolgere. Scoprire anche i finali con infortunio fa parte del gioco: esplorare le conseguenze aiuta a imparare.
+- Il riquadro con il finale è una finestra pop-up che si apre poco dopo aver completato la storia, il tempo di vedere le vignette animarsi.
 - Doppio binario immagini: se c'è `immagine` si usa quella, altrimenti il kit. Misure consigliate: vignette 900×990 px (jpg/webp), carte 354×390 px (png/webp trasparente).

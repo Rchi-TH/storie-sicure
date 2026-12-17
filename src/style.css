@@ -78,63 +78,91 @@ body {
   padding: 1rem 1.5rem 2rem;
 }
 
-.intestazione h1 {
+/* ---------- Obiettivi scritti (sotto il titolo) ---------- */
+
+.intestazione {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.obiettivo-principale {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.8rem;
-  margin: 0.3rem 0 1rem;
+  gap: 0.7rem;
+  margin: 0.3rem 0 0.35rem;
   font-size: clamp(1.3rem, 3.4vw, 2.1rem);
   font-weight: 600;
-  text-align: center;
 }
 
-.portablocco {
-  width: 1.3em;
-  height: 1.5em;
+.casella {
+  width: 1.25em;
+  height: 1.45em;
   flex: none;
 }
 
-/* ---------- Taccuino dei progressi (stelle, tentativi, finali) ---------- */
+.appena .casella .spunta {
+  stroke-dasharray: 40;
+  animation: disegna-spunta 600ms ease-out both;
+}
 
-.taccuino {
+.obiettivi {
+  list-style: none;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
   justify-content: center;
-  gap: 0.4rem 1.6rem;
-  margin: -0.4rem 0 1rem;
-  font-size: 0.95rem;
+  gap: 0.25rem 2rem;
+  margin: 0;
+  padding: 0;
+  font-size: clamp(0.95rem, 2vw, 1.15rem);
 }
 
-.taccuino .gruppo {
+.obiettivi li {
   display: inline-flex;
   align-items: center;
-  gap: 0.25rem;
-}
-
-.taccuino svg {
-  display: block;
-}
-
-.etichetta-taccuino,
-.tentativi {
-  font-style: italic;
+  gap: 0.45rem;
   color: var(--inchiostro-chiaro);
 }
 
-.tentativi strong {
-  font-style: normal;
+.obiettivi li > span:first-of-type {
+  /* da scoprire: sottolineatura tratteggiata, come un compito ancora aperto */
+  border-bottom: 2px dashed rgba(110, 75, 79, 0.35);
+}
+
+.obiettivi li.raggiunto {
   color: var(--inchiostro);
 }
 
-.etichetta-taccuino {
-  margin-right: 0.2rem;
+.obiettivi li.raggiunto > span:first-of-type {
+  border-bottom-color: transparent;
 }
 
-.medaglione.appena svg {
+.pallino {
+  width: 1.25em;
+  height: 1.25em;
+  flex: none;
+}
+
+.obiettivi li.appena .pallino,
+.obiettivo-principale.appena .casella {
   animation: timbro 500ms ease-out both;
 }
+
+/* Testo letto solo dai lettori di schermo */
+.solo-lettori {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes disegna-spunta {
+  from { stroke-dashoffset: 40; }
+  to { stroke-dashoffset: 0; }
+}
+
 
 /* ---------- Vignette ---------- */
 
@@ -299,40 +327,7 @@ body {
   display: none;
 }
 
-/* ---------- Finale ---------- */
-
-.finale {
-  max-width: 46rem;
-  margin: 1.6rem auto 0;
-  padding: 1.1rem 1.4rem;
-  border-radius: 14px 8px 16px 10px;
-  border: 3px solid var(--inchiostro);
-  background: var(--crema);
-  animation: dissolvenza 400ms ease-out both;
-}
-
-.finale.in-attesa {
-  display: none;
-}
-
-.finale h2 {
-  margin: 0 0 0.4rem;
-  font-weight: 600;
-}
-
-.finale h3 {
-  margin: 0.9rem 0 0.3rem;
-  font-size: 1rem;
-}
-
-.finale ul {
-  margin: 0;
-  padding-left: 1.2rem;
-}
-
-.finale.esito-sicura { background: #e3efdf; border-color: #4f8a62; }
-.finale.esito-quasi { background: #f8ebc6; border-color: #a88220; }
-.finale.esito-infortunio { background: #f6dcd3; border-color: #b4483d; }
+/* ---------- Pulsanti ---------- */
 
 .pulsante {
   margin-top: 1rem;
@@ -352,27 +347,30 @@ body {
   box-shadow: 0 1px 0 var(--inchiostro);
 }
 
-.nastro {
-  display: inline-block;
-  margin: 0 0 0.5rem;
-  padding: 0.15rem 0.8rem;
-  background: var(--giallo);
-  border: 2px solid var(--inchiostro);
-  border-radius: 4px;
-  font-weight: 600;
+.pulsante:focus-visible {
+  outline: 4px solid var(--verde);
+  outline-offset: 3px;
+}
+
+/* ---------- Azioni sotto le vignette ---------- */
+
+.azioni-storia {
+  display: flex;
+  justify-content: center;
+  gap: 0.8rem;
+  min-height: 2.6rem;
+  margin-top: 0.9rem;
+}
+
+.pulsante.piccolo {
+  margin: 0;
+  padding: 0.3rem 1rem;
   font-size: 0.9rem;
-  transform: rotate(-2deg);
-  animation: timbro 450ms ease-out both;
 }
 
-.suggerimento {
-  font-style: italic;
-  color: var(--inchiostro-chiaro);
-}
+/* ---------- Pop-up del finale ---------- */
 
-/* ---------- Festa (storia sicura trovata) ---------- */
-
-.festa {
+.popup {
   position: fixed;
   inset: 0;
   z-index: 2000;
@@ -383,28 +381,109 @@ body {
   animation: dissolvenza 300ms ease-out both;
 }
 
-.festa[hidden] {
+.popup[hidden] {
   display: none;
 }
 
-.festa-finestra {
+.popup-finestra {
+  position: relative;
   width: min(100%, 40rem);
   max-height: calc(100vh - 2rem);
   overflow-y: auto;
-  padding: 1.2rem 1.4rem 1.4rem;
+  padding: 1.3rem 1.5rem 1.4rem;
   background-color: var(--pergamena);
-  background-image: inherit;
   border: 4px solid var(--inchiostro);
   border-radius: 18px 10px 20px 12px;
   box-shadow: 0 18px 40px rgba(60, 35, 30, 0.35);
-  text-align: center;
   animation: entra-finestra 450ms cubic-bezier(0.3, 1.4, 0.5, 1) both;
 }
 
-.festa-finestra h2 {
-  margin: 0 0 0.6rem;
-  font-size: 1.8rem;
+.popup-finestra.esito-sicura { text-align: center; }
+.popup-finestra.esito-quasi { background-color: #f8ebc6; }
+.popup-finestra.esito-infortunio { background-color: #f6dcd3; }
+
+.popup-finestra h2 {
+  margin: 0 0 0.3rem;
+  font-size: 1.6rem;
   font-weight: 600;
+}
+
+.popup-finestra h3 {
+  margin: 1rem 0 0.3rem;
+  font-size: 1rem;
+}
+
+.popup-x {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.6rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--inchiostro);
+  background: none;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.popup-x:hover {
+  background: rgba(110, 75, 79, 0.1);
+}
+
+.popup-testata {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 2rem;
+}
+
+.popup-testata > svg {
+  flex: none;
+}
+
+.frase-obiettivo,
+.obiettivo-riepilogo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-style: italic;
+}
+
+.popup-messaggio {
+  margin: 0.9rem 0 0;
+}
+
+.lezioni {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.popup-obiettivi {
+  margin: 1rem auto 0;
+  padding: 0.7rem 1rem;
+  border: 2px dashed rgba(110, 75, 79, 0.35);
+  border-radius: 12px;
+}
+
+.obiettivo-riepilogo {
+  justify-content: center;
+  font-style: normal;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.obiettivo-riepilogo .casella {
+  width: 1.4rem;
+  height: 1.6rem;
+}
+
+.popup-obiettivi .obiettivi {
+  font-size: 0.95rem;
+  gap: 0.2rem 1.2rem;
 }
 
 .festa-scena {
@@ -418,45 +497,21 @@ body {
   animation-delay: calc(var(--i) * 30ms);
 }
 
-.festa-stelle {
-  list-style: none;
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  margin: 1rem 0 0.4rem;
-  padding: 0;
-}
-
-.festa-stelle li {
-  flex: 1;
-  max-width: 11rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-  font-size: 0.85rem;
-  line-height: 1.3;
-}
-
-.festa-stelle li.presa svg {
-  animation: stella 600ms cubic-bezier(0.3, 1.6, 0.5, 1) both;
-  animation-delay: calc(400ms + var(--i) * 350ms);
-}
-
-.festa-stelle li.mancante {
+.invito {
+  margin: 0.9rem 0 0;
+  font-style: italic;
   color: var(--inchiostro-chiaro);
 }
 
-.festa-messaggio {
-  margin: 0.8rem auto 0;
-  max-width: 32rem;
-}
-
-.festa-pulsanti {
+.popup-pulsanti {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.6rem 1rem;
+}
+
+.popup-finestra:not(.esito-sicura) .popup-pulsanti {
+  justify-content: flex-start;
 }
 
 .pulsante.principale {
@@ -467,10 +522,34 @@ body {
 
 .pulsante.secondario {
   font-weight: 400;
-  font-size: 0.9rem;
   border-width: 2px;
   box-shadow: none;
   background: transparent;
+}
+
+.nastro {
+  display: inline-block;
+  margin: 0 0 0.7rem;
+  padding: 0.15rem 0.8rem;
+  background: var(--giallo);
+  border: 2px solid var(--inchiostro);
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transform: rotate(-2deg);
+  animation: timbro 450ms ease-out 300ms both;
+}
+
+.link-azzera {
+  margin-top: 0.4rem;
+  padding: 0.2rem 0.5rem;
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--inchiostro-chiaro);
+  background: none;
+  border: none;
+  text-decoration: underline dotted;
+  cursor: pointer;
 }
 
 @keyframes entra-finestra {
@@ -478,15 +557,15 @@ body {
   to { opacity: 1; transform: none; }
 }
 
-@keyframes stella {
-  from { opacity: 0; transform: scale(0.2) rotate(-60deg); }
-  to { opacity: 1; transform: none; }
-}
-
 @keyframes coriandolo {
   from { opacity: 0; translate: 0 -120px; }
   20% { opacity: 1; }
   to { opacity: 1; translate: 0 0; }
+}
+
+
+.piede p {
+  margin: 0;
 }
 
 .piede {
@@ -501,18 +580,15 @@ body {
 /* Telefono: vignette su due colonne, carte più piccole */
 @media (max-width: 640px) {
   .tavolo { padding: 0.6rem 0.6rem 1.5rem; }
-  .intestazione h1 { font-size: 1.15rem; gap: 0.5rem; }
+  .obiettivo-principale { font-size: 1.15rem; gap: 0.5rem; }
+  .obiettivi { gap: 0.1rem 1rem; font-size: 0.85rem; }
   .striscia { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
   .mazzo { gap: 0.6rem 0.8rem; }
   .carta { width: 5.6rem; }
   .etichetta { font-size: 0.85rem; }
-  .taccuino { gap: 0.3rem 1rem; font-size: 0.85rem; }
-  .taccuino .gruppo:first-child svg { width: 24px; height: 24px; }
-  .taccuino .medaglione svg { width: 26px; height: 26px; }
-  .festa-finestra { padding: 0.9rem; }
-  .festa-finestra h2 { font-size: 1.4rem; }
-  .festa-stelle { gap: 0.4rem; }
-  .festa-stelle li { font-size: 0.75rem; }
+  .popup-finestra { padding: 1rem; }
+  .popup-finestra h2 { font-size: 1.3rem; }
+  .popup-testata > svg { width: 48px; height: 48px; }
 }
 
 /* Rispetta chi ha disattivato le animazioni nel sistema operativo */

@@ -8,19 +8,15 @@ Un puzzle narrativo a vignette sulla sicurezza sul lavoro: componi la storia sce
 
 ## Stato
 
-Milestone attuale: **M3, stelle e punteggio**. Il primo livello, "Il camion delle 8" (magazzino), è giocabile con vignette disegnate, carte senza testo, stelle, tentativi e finali da scoprire. Vedi [ROADMAP.md](ROADMAP.md).
+Milestone attuale: **M3, obiettivi e finali**. Il primo livello, "Il camion delle 8" (magazzino), è giocabile con vignette disegnate, carte senza testo, obiettivi scritti e una finestra con il finale. Vedi [ROADMAP.md](ROADMAP.md).
 
 ## Come si gioca
 
 Trascina le carte nelle vignette, oppure toccale. Ogni vignetta si disegna in base a quello che è successo nelle vignette precedenti: espressioni, fumetti con simboli e un timbro nell'angolo (✔ verde, ⚠ giallo, ✖ rosso) raccontano la storia senza parole. Quando tutte le vignette sono piene, scopri come finisce la storia e cosa si può imparare.
 
-**Stelle** (si guadagnano una volta e restano salvate nel browser):
+**Obiettivi.** In alto c'è l'obiettivo principale, con una casella che si spunta quando trovi la storia sicura. Sotto ci sono gli altri finali da scoprire, scritti come continuazione della frase (es. "…ma per poco non succede un incidente"). Un pallino vuoto e una sottolineatura tratteggiata indicano un finale ancora da scoprire; il pallino pieno, un finale già trovato. I progressi restano salvati nel browser e si possono azzerare dal link in fondo alla pagina.
 
-1. ⭐ trova la storia sicura;
-2. ⭐ trovala entro il numero di tentativi indicato nel livello (`stelle.tentativiMax`);
-3. ⭐ scopri tutti i finali, anche quelli brutti: servono a capire cosa può andare storto.
-
-Ogni storia completa diversa dalla precedente conta come un tentativo. I progressi si possono azzerare dalla finestra della festa.
+**Il finale.** Quando completi una storia si apre una finestra: festa illustrata se la storia è sicura, altrimenti cosa è successo e "Cosa possiamo imparare". Chiusa la finestra, il pulsante "Rileggi il finale" la riapre.
 
 ## Come modificare un livello (senza programmare)
 
@@ -33,8 +29,7 @@ Le parti principali di un livello:
 - **personaggi**: l'aspetto di ogni personaggio (pelle, capelli, colori dei vestiti). Si possono cambiare liberamente.
 - **carte**: ogni carta ha un `titolo` (il nome completo, letto dai lettori di schermo), un'`etichetta` (la parolina sotto la carta), un `aspetto` (badge con ritratto o tessera con icona), un `testo` (cosa succede di solito), degli `effetti` (quali interruttori accende o spegne) e delle `reazioni` ("**se** la situazione è questa, **allora** succede quest'altro"). Vale la prima reazione vera.
 - **scena**: in ogni carta e in ogni reazione dice cosa disegnare nella vignetta, cioè quali pezzi del kit usare e dove (persona, carrello, camion, pallet, transenna, cartello, fumetto con simbolo…).
-- **regoleEsito**: ogni finale ha un `id` (nome breve e unico, serve a ricordare i finali scoperti) e decide il finale guardando gli interruttori alla fine. Vale la prima regola vera, quindi l'ultima con `"se": {}` è il finale "di riserva".
-- **stelle**: `tentativiMax` è il numero di tentativi entro cui trovare la storia sicura per la seconda stella.
+- **regoleEsito**: ogni finale ha un `id` (nome breve e unico, serve a ricordare i finali scoperti), un `obiettivo` (la frase breve scritta sotto il titolo, es. "…ma Luca lavora senza DPI") e decide il finale guardando gli interruttori alla fine. Vale la prima regola vera, quindi l'ultima con `"se": {}` è il finale "di riserva".
 - **fonti**: le norme citate, da far verificare a un RSPP.
 
 ## Come inserire illustrazioni vere (jpg, png, webp)
@@ -75,10 +70,10 @@ src/
   engine/tipi.ts          com'è fatto uno scenario
   engine/motore.ts        motore a stati: calcola la storia vignetta per vignetta
   engine/caricaScenario.ts scarica e controlla i file JSON
-  engine/progressi.ts     tentativi, finali scoperti, stelle (salvati nel browser)
+  engine/progressi.ts     tentativi e finali scoperti (salvati nel browser)
   disegni/kit.ts          kit di disegno: personaggi, oggetti, fumetti, simboli (SVG)
   disegni/scena.ts        compone le scene e le carte; usa le immagini se presenti
-  disegni/premi.ts        stelle, medaglioni dei finali, scena della festa
+  disegni/premi.ts        casella e pallini degli obiettivi, medaglioni, scena della festa
   ui/tavolo.ts            vignette, mazzo e finale
   ui/trascina.ts          trascinamento con mouse, dito e tastiera
 public/
