@@ -1,0 +1,623 @@
+{
+  "id": "laboratorio-01",
+  "titolo": "Il travaso del solvente",
+  "obiettivo": "Travasa il solvente in un nuovo contenitore senza incidenti",
+  "ambientazione": "laboratorio",
+  "vignette": 4,
+  "statoIniziale": {
+    "sds": false,
+    "dpi": false,
+    "cappa": false,
+    "travasato": false,
+    "etichetta": false
+  },
+  "personaggi": {
+    "chiara": {
+      "pelle": "#8a5a3c",
+      "capelli": "coda",
+      "coloreCapelli": "#2a1f1f",
+      "maglia": "#79b38a",
+      "pantaloni": "#55606e",
+      "dpiTipo": "laboratorio",
+      "dpiFlag": "dpi"
+    },
+    "davide": {
+      "pelle": "#f0c7a2",
+      "capelli": "ricci",
+      "coloreCapelli": "#c9a46b",
+      "maglia": "#7d9fb8",
+      "pantaloni": "#5f7187",
+      "dpiTipo": "laboratorio",
+      "dpiSempre": true
+    }
+  },
+  "carte": [
+    {
+      "id": "scheda",
+      "tipo": "azione",
+      "titolo": "Chiara legge la scheda di sicurezza e indossa i DPI indicati",
+      "etichetta": "scheda e DPI",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "documento"
+      },
+      "testo": "Chiara legge la scheda di dati di sicurezza del solvente e indossa i DPI che indica: camice, occhiali a mascherina e guanti adatti.",
+      "esito": "ok",
+      "effetti": {
+        "sds": true,
+        "dpi": true
+      },
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "bancone",
+            "x": 168,
+            "x2": 300
+          },
+          {
+            "pezzo": "documento",
+            "x": 232,
+            "y": 166
+          },
+          {
+            "pezzo": "persona",
+            "chi": "chiara",
+            "x": 104,
+            "posa": "indica",
+            "espressione": "felice"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "spunta",
+            "x": 104,
+            "y": 128
+          }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": {
+            "travasato": true
+          },
+          "testo": "Chiara legge la scheda e indossa i DPI… a travaso già fatto.",
+          "esito": "neutro",
+          "effetti": {
+            "sds": false,
+            "dpi": false
+          },
+          "lezione": "La scheda di dati di sicurezza (SDS) si legge prima di usare un prodotto chimico: dice quali sono i pericoli e quali DPI indossare (Reg. CE 1907/2006, REACH).",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "bancone",
+                "x": 168,
+                "x2": 300
+              },
+              {
+                "pezzo": "documento",
+                "x": 232,
+                "y": 166
+              },
+              {
+                "pezzo": "persona",
+                "chi": "chiara",
+                "x": 104,
+                "dpi": true,
+                "espressione": "preoccupato"
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "dubbio",
+                "x": 104,
+                "y": 128
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cappa",
+      "tipo": "azione",
+      "titolo": "Chiara accende la cappa e lavora lì sotto",
+      "etichetta": "cappa",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "cappa"
+      },
+      "testo": "Chiara accende la cappa aspirante e porta flaconi e imbuto sotto la cappa.",
+      "esito": "ok",
+      "effetti": {
+        "cappa": true
+      },
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "cappa",
+            "x": 196,
+            "accesa": true
+          },
+          {
+            "pezzo": "bancone",
+            "x": 116,
+            "x2": 280
+          },
+          {
+            "pezzo": "persona",
+            "chi": "chiara",
+            "x": 72,
+            "posa": "indica",
+            "espressione": "contento"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "spunta",
+            "x": 76,
+            "y": 128
+          }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": {
+            "travasato": true
+          },
+          "testo": "Chiara accende la cappa… quando i vapori sono già nella stanza.",
+          "esito": "neutro",
+          "effetti": {
+            "cappa": false
+          },
+          "lezione": "La cappa si accende prima di aprire i flaconi: deve aspirare i vapori mentre si lavora.",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "cappa",
+                "x": 196,
+                "accesa": true
+              },
+              {
+                "pezzo": "bancone",
+                "x": 116,
+                "x2": 280
+              },
+              {
+                "pezzo": "persona",
+                "chi": "chiara",
+                "x": 72,
+                "espressione": "preoccupato"
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "dubbio",
+                "x": 76,
+                "y": 128
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "travasa",
+      "tipo": "azione",
+      "titolo": "Chiara travasa il solvente",
+      "etichetta": "travaso",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "flacone"
+      },
+      "testo": "Con calma, sotto la cappa e con i DPI addosso, Chiara travasa il solvente nel nuovo contenitore.",
+      "esito": "ok",
+      "effetti": {
+        "travasato": true
+      },
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "cappa",
+            "x": 196,
+            "accesa": true
+          },
+          {
+            "pezzo": "bancone",
+            "x": 116,
+            "x2": 280
+          },
+          {
+            "pezzo": "flacone",
+            "x": 170,
+            "y": 196,
+            "scala": 1.4,
+            "tinta": "#d6a46a"
+          },
+          {
+            "pezzo": "flacone",
+            "x": 228,
+            "y": 196,
+            "tinta": "#d6a46a",
+            "etichetta": true,
+            "se": {
+              "etichetta": true
+            }
+          },
+          {
+            "pezzo": "flacone",
+            "x": 228,
+            "y": 196,
+            "tinta": "#d6a46a",
+            "etichetta": false,
+            "se": {
+              "etichetta": false
+            }
+          },
+          {
+            "pezzo": "persona",
+            "chi": "chiara",
+            "x": 72,
+            "posa": "indica",
+            "espressione": "felice"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "spunta",
+            "x": 76,
+            "y": 128
+          }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": {
+            "travasato": true
+          },
+          "testo": "Il solvente è già stato travasato.",
+          "esito": "neutro",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "bancone",
+                "x": 116,
+                "x2": 280
+              },
+              {
+                "pezzo": "flacone",
+                "x": 228,
+                "y": 196,
+                "tinta": "#d6a46a",
+                "etichetta": true,
+                "se": {
+                  "etichetta": true
+                }
+              },
+              {
+                "pezzo": "flacone",
+                "x": 228,
+                "y": 196,
+                "tinta": "#d6a46a",
+                "etichetta": false,
+                "se": {
+                  "etichetta": false
+                }
+              },
+              {
+                "pezzo": "persona",
+                "chi": "chiara",
+                "x": 72,
+                "espressione": "contento"
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "zzz",
+                "x": 76,
+                "y": 128
+              }
+            ]
+          }
+        },
+        {
+          "se": {
+            "dpi": false
+          },
+          "testo": "Senza guanti né occhiali, uno schizzo di solvente finisce sulla mano di Chiara: brucia! Subito sotto l'acqua corrente.",
+          "esito": "infortunio",
+          "lezione": "Per i prodotti chimici servono i DPI indicati nella scheda di sicurezza: guanti adatti, occhiali e camice (D.Lgs. 81/2008, Titolo IX).",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "cappa",
+                "x": 196,
+                "accesa": true,
+                "se": {
+                  "cappa": true
+                }
+              },
+              {
+                "pezzo": "bancone",
+                "x": 116,
+                "x2": 280
+              },
+              {
+                "pezzo": "flacone",
+                "x": 170,
+                "y": 196,
+                "scala": 1.4,
+                "tinta": "#d6a46a"
+              },
+              {
+                "pezzo": "persona",
+                "chi": "chiara",
+                "x": 76,
+                "espressione": "sorpreso"
+              },
+              {
+                "pezzo": "botta",
+                "x": 116,
+                "y": 250
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "ahi",
+                "x": 76,
+                "y": 128
+              }
+            ]
+          }
+        },
+        {
+          "se": {
+            "cappa": false
+          },
+          "testo": "Senza cappa, i vapori del solvente salgono verso il viso di Chiara: le gira la testa. Esce a prendere aria.",
+          "esito": "quasi",
+          "lezione": "I prodotti che fanno vapori si travasano sotto una cappa aspirante accesa: ventilazione e aspirazione riducono l'esposizione (D.Lgs. 81/2008, Titolo IX).",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "bancone",
+                "x": 100,
+                "x2": 290
+              },
+              {
+                "pezzo": "flacone",
+                "x": 170,
+                "y": 196,
+                "scala": 1.4,
+                "tinta": "#d6a46a"
+              },
+              {
+                "pezzo": "segni",
+                "simbolo": "vapori",
+                "x": 170,
+                "y": 100
+              },
+              {
+                "pezzo": "persona",
+                "chi": "chiara",
+                "x": 62,
+                "espressione": "preoccupato"
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "attenzione",
+                "x": 240,
+                "y": 96
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "etichetta",
+      "tipo": "azione",
+      "titolo": "Chiara etichetta il nuovo contenitore",
+      "etichetta": "etichetta",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "etichetta"
+      },
+      "testo": "Chiara attacca sul nuovo contenitore l'etichetta con il nome del prodotto e i pittogrammi di pericolo.",
+      "esito": "ok",
+      "effetti": {
+        "etichetta": true
+      },
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "bancone",
+            "x": 110,
+            "x2": 290
+          },
+          {
+            "pezzo": "flacone",
+            "x": 200,
+            "y": 196,
+            "scala": 1.4,
+            "tinta": "#d6a46a",
+            "etichetta": true
+          },
+          {
+            "pezzo": "persona",
+            "chi": "chiara",
+            "x": 72,
+            "posa": "indica",
+            "espressione": "felice"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "spunta",
+            "x": 76,
+            "y": 128
+          }
+        ]
+      }
+    },
+    {
+      "id": "camice",
+      "tipo": "scena",
+      "titolo": "«Sono due minuti»: Chiara mette solo il camice",
+      "etichetta": "solo camice",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "orologio"
+      },
+      "testo": "«Tanto sono due minuti»: Chiara indossa solo il camice, senza guanti né occhiali.",
+      "esito": "neutro",
+      "effetti": {
+        "dpi": false
+      },
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "persona",
+            "chi": "chiara",
+            "x": 130,
+            "dpi": false,
+            "espressione": "contento"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "orologio",
+            "x": 208,
+            "y": 136
+          }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": {
+            "travasato": true
+          },
+          "testo": "A travaso finito, Chiara si toglie guanti e occhiali e li ripone.",
+          "esito": "neutro",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "persona",
+                "chi": "chiara",
+                "x": 130,
+                "dpi": false,
+                "espressione": "felice"
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "spunta",
+                "x": 208,
+                "y": 136
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "caffe",
+      "tipo": "scena",
+      "titolo": "Davide appoggia il suo caffè sul bancone",
+      "etichetta": "caffè",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "caffe"
+      },
+      "testo": "Davide passa con il caffè in mano e lo appoggia sul bancone, proprio accanto ai flaconi.",
+      "esito": "quasi",
+      "lezione": "In laboratorio non si mangia e non si beve: cibo e bevande vicino ai prodotti chimici possono contaminarsi o essere scambiati.",
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "bancone",
+            "x": 100,
+            "x2": 290
+          },
+          {
+            "pezzo": "flacone",
+            "x": 170,
+            "y": 196,
+            "scala": 1.4,
+            "tinta": "#d6a46a"
+          },
+          {
+            "pezzo": "caffe",
+            "x": 226,
+            "y": 196
+          },
+          {
+            "pezzo": "persona",
+            "chi": "davide",
+            "x": 66,
+            "espressione": "contento"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "attenzione",
+            "x": 240,
+            "y": 108
+          }
+        ]
+      }
+    }
+  ],
+  "regoleEsito": [
+    {
+      "id": "infortunio",
+      "obiettivo": "…ma qualcuno si fa male",
+      "se": {
+        "infortunio": true
+      },
+      "esito": "infortunio",
+      "titolo": "Qualcuno si è fatto male",
+      "feedback": "Un contatto con un prodotto chimico può essere serio. Guarda le vignette con il timbro rosso: c'era un passaggio che lo avrebbe evitato."
+    },
+    {
+      "id": "quasi",
+      "obiettivo": "…ma per poco non succede un incidente",
+      "se": {
+        "quasi": true
+      },
+      "esito": "quasi",
+      "titolo": "Quasi-incidente!",
+      "feedback": "Nessuno si è fatto male, ma per poco. In laboratorio le piccole abitudini sbagliate sono le più pericolose."
+    },
+    {
+      "id": "incompleta",
+      "obiettivo": "…ma il solvente resta dov'era",
+      "se": {
+        "travasato": false
+      },
+      "esito": "incompleta",
+      "titolo": "Il travaso non è fatto",
+      "feedback": "Nessun rischio… ma il travaso non c'è! Una storia sicura deve anche raggiungere l'obiettivo."
+    },
+    {
+      "id": "senza-etichetta",
+      "obiettivo": "…ma il nuovo contenitore resta senza etichetta",
+      "se": {
+        "etichetta": false
+      },
+      "esito": "quasi",
+      "titolo": "Un contenitore misterioso",
+      "feedback": "Il travaso è riuscito, ma il nuovo contenitore non ha l'etichetta. Chi verrà dopo non saprà cosa c'è dentro né quanto è pericoloso."
+    },
+    {
+      "id": "sicura",
+      "obiettivo": "…e il laboratorio resta un posto sicuro",
+      "se": {},
+      "esito": "sicura",
+      "titolo": "Storia sicura!",
+      "feedback": "Scheda di sicurezza letta, DPI addosso, cappa accesa ed etichetta al suo posto: il travaso è fatto e il laboratorio resta sicuro."
+    }
+  ],
+  "soluzioneMigliore": [
+    "scheda",
+    "cappa",
+    "travasa",
+    "etichetta"
+  ],
+  "fonti": [
+    "D.Lgs. 81/2008, Titolo IX, Capo I: protezione da agenti chimici",
+    "D.Lgs. 81/2008, Allegato XXVI: segnaletica e etichettatura di contenitori e tubazioni",
+    "Reg. CE 1907/2006 (REACH): schede di dati di sicurezza",
+    "Reg. CE 1272/2008 (CLP): classificazione, etichettatura e pittogrammi di pericolo",
+    "Divieto di mangiare e bere in laboratorio: regola di buona prassi da inserire nel regolamento del laboratorio (da verificare con RSPP)"
+  ]
+}

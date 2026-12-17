@@ -1,0 +1,291 @@
+{
+  "id": "ufficio-01",
+  "titolo": "Il report del venerdì",
+  "obiettivo": "Finisci il report e arriva a sera senza acciacchi né pericoli",
+  "ambientazione": "ufficio",
+  "vignette": 4,
+  "statoIniziale": {
+    "postura": false,
+    "abbaglio": false,
+    "lavoro": false,
+    "pausa": false,
+    "ordine": false
+  },
+  "personaggi": {
+    "elena": {
+      "pelle": "#f0c7a2",
+      "capelli": "lunghi",
+      "coloreCapelli": "#6b4a3a",
+      "maglia": "#c98fb0",
+      "pantaloni": "#55606e"
+    },
+    "paolo": {
+      "pelle": "#9c6440",
+      "capelli": "rasati",
+      "coloreCapelli": "#2a1f1f",
+      "maglia": "#e0b45a",
+      "pantaloni": "#5c5470",
+      "barba": true
+    }
+  },
+  "carte": [
+    {
+      "id": "regola",
+      "tipo": "azione",
+      "titolo": "Elena regola sedia e schermo",
+      "etichetta": "postazione",
+      "aspetto": { "forma": "tessera", "icona": "postazione" },
+      "testo": "Elena regola l'altezza della sedia e dello schienale, e porta lo schermo all'altezza degli occhi.",
+      "esito": "ok",
+      "effetti": { "postura": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "postazione", "x": 170, "regolata": true },
+          { "pezzo": "cavi", "x": 196, "x2": 270, "se": { "ordine": false } },
+          { "pezzo": "persona", "chi": "elena", "x": 96, "posa": "seduto", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 150, "y": 108 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "lavoro": true },
+          "testo": "Elena regola la sedia… a report già finito, quando la schiena fa già male.",
+          "esito": "neutro",
+          "effetti": { "postura": false },
+          "lezione": "La postazione si regola prima di iniziare: sedia, schienale e schermo all'altezza degli occhi (D.Lgs. 81/2008, Allegato XXXIV).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "postazione", "x": 170, "regolata": true },
+              { "pezzo": "persona", "chi": "elena", "x": 96, "posa": "seduto", "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 150, "y": 108 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "controluce",
+      "tipo": "scena",
+      "titolo": "Elena sposta lo schermo davanti alla finestra",
+      "etichetta": "finestra",
+      "aspetto": { "forma": "tessera", "icona": "finestra" },
+      "testo": "Per avere più spazio, Elena sposta lo schermo proprio davanti alla finestra, controluce.",
+      "esito": "neutro",
+      "effetti": { "abbaglio": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "finestra", "x": 194, "y": 40, "bagliore": true },
+          { "pezzo": "postazione", "x": 170, "regolata": true, "se": { "postura": true } },
+          { "pezzo": "postazione", "x": 170, "se": { "postura": false } },
+          { "pezzo": "persona", "chi": "elena", "x": 96, "posa": "seduto", "espressione": "sorpreso" }
+        ]
+      }
+    },
+    {
+      "id": "lavoro",
+      "tipo": "azione",
+      "titolo": "Elena lavora al report per due ore",
+      "etichetta": "report",
+      "aspetto": { "forma": "tessera", "icona": "portatile" },
+      "testo": "Elena scrive il report al computer per due ore filate, con la postazione ben regolata.",
+      "esito": "ok",
+      "effetti": { "lavoro": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "postazione", "x": 170, "regolata": true },
+          { "pezzo": "cavi", "x": 196, "x2": 270, "se": { "ordine": false } },
+          { "pezzo": "persona", "chi": "elena", "x": 96, "posa": "seduto", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "cuore", "x": 150, "y": 108 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "lavoro": true },
+          "testo": "Il report è già finito.",
+          "esito": "neutro",
+          "scena": {
+            "elementi": [
+              { "pezzo": "postazione", "x": 170, "regolata": true, "se": { "postura": true } },
+              { "pezzo": "postazione", "x": 170, "se": { "postura": false } },
+              { "pezzo": "persona", "chi": "elena", "x": 96, "posa": "seduto", "espressione": "contento" },
+              { "pezzo": "fumetto", "simbolo": "zzz", "x": 150, "y": 108 }
+            ]
+          }
+        },
+        {
+          "se": { "abbaglio": true },
+          "testo": "Con il sole dietro lo schermo, Elena strizza gli occhi per due ore: mal di testa e occhi stanchi.",
+          "esito": "quasi",
+          "lezione": "Lo schermo va messo di lato rispetto alle finestre, senza riflessi né abbagliamenti; le tende aiutano (D.Lgs. 81/2008, Allegato XXXIV).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "finestra", "x": 194, "y": 40, "bagliore": true },
+              { "pezzo": "postazione", "x": 170, "regolata": true, "se": { "postura": true } },
+              { "pezzo": "postazione", "x": 170, "se": { "postura": false } },
+              { "pezzo": "persona", "chi": "elena", "x": 96, "posa": "seduto", "curvo": true, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 132, "y": 96 }
+            ]
+          }
+        },
+        {
+          "se": { "postura": false },
+          "testo": "Sedia bassa e schermo troppo in basso: dopo due ore Elena ha la schiena curva e il collo indolenzito.",
+          "esito": "quasi",
+          "lezione": "Una postazione regolata male, ogni giorno, porta a dolori a schiena, collo e polsi: sedia, schienale e schermo vanno sistemati su misura (D.Lgs. 81/2008, Allegato XXXIV).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "postazione", "x": 170 },
+              { "pezzo": "cavi", "x": 196, "x2": 270, "se": { "ordine": false } },
+              { "pezzo": "persona", "chi": "elena", "x": 96, "posa": "seduto", "curvo": true, "espressione": "preoccupato" },
+              { "pezzo": "segni", "simbolo": "sudore", "x": 60, "y": 150 },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 160, "y": 92 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "pausa",
+      "tipo": "azione",
+      "titolo": "Elena fa una pausa e si sgranchisce",
+      "etichetta": "pausa",
+      "aspetto": { "forma": "tessera", "icona": "caffe" },
+      "testo": "Dopo due ore al computer, Elena si alza, si sgranchisce e riposa gli occhi guardando lontano.",
+      "esito": "neutro",
+      "reazioni": [
+        {
+          "se": { "lavoro": true },
+          "testo": "Dopo due ore al computer, Elena si alza, si sgranchisce e riposa gli occhi guardando lontano.",
+          "esito": "ok",
+          "effetti": { "pausa": true },
+          "scena": {
+            "elementi": [
+              { "pezzo": "persona", "chi": "elena", "x": 120, "posa": "su", "espressione": "felice" },
+              { "pezzo": "caffe", "x": 177, "y": 170 },
+              { "pezzo": "segni", "simbolo": "gioia", "x": 120, "y": 180 },
+              { "pezzo": "fumetto", "simbolo": "cuore", "x": 216, "y": 120 }
+            ]
+          }
+        }
+      ],
+      "scena": {
+        "elementi": [
+          { "pezzo": "persona", "chi": "elena", "x": 120, "espressione": "contento" },
+          { "pezzo": "fumetto", "simbolo": "dubbio", "x": 194, "y": 140 }
+        ]
+      },
+      "lezione": "Chi lavora al videoterminale ha diritto a una pausa (o a un cambio di attività) di 15 minuti ogni 120 di lavoro continuo allo schermo, se il contratto non prevede altro (D.Lgs. 81/2008, art. 175)."
+    },
+    {
+      "id": "ordine",
+      "tipo": "personaggio",
+      "titolo": "Paolo libera l'uscita di emergenza e raccoglie i cavi",
+      "etichetta": "Paolo",
+      "aspetto": { "forma": "badge", "chi": "paolo" },
+      "testo": "Paolo sposta in magazzino gli scatoloni davanti all'uscita di emergenza e raccoglie i cavi nella canalina.",
+      "esito": "ok",
+      "effetti": { "ordine": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "uscita", "x": 226 },
+          { "pezzo": "cavi", "x": 10, "x2": 170, "ordinati": true },
+          { "pezzo": "persona", "chi": "paolo", "x": 100, "posa": "indica", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 90, "y": 132 }
+        ]
+      }
+    },
+    {
+      "id": "allarme",
+      "tipo": "scena",
+      "titolo": "Suona l'allarme: prova di evacuazione",
+      "etichetta": "allarme",
+      "aspetto": { "forma": "tessera", "icona": "uscita" },
+      "testo": "Suona l'allarme per la prova di evacuazione: tutti escono con calma dall'uscita libera.",
+      "esito": "ok",
+      "scena": {
+        "elementi": [
+          { "pezzo": "uscita", "x": 236 },
+          { "pezzo": "cavi", "x": 10, "x2": 170, "ordinati": true },
+          { "pezzo": "persona", "chi": "paolo", "x": 160, "scala": 0.9, "espressione": "contento" },
+          { "pezzo": "persona", "chi": "elena", "x": 80, "scala": 0.9, "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 120, "y": 140 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "ordine": false },
+          "testo": "Suona l'allarme: Elena inciampa nei cavi e gli scatoloni bloccano l'uscita di emergenza. Ahi!",
+          "esito": "infortunio",
+          "lezione": "Vie di fuga e uscite di emergenza devono restare sempre libere, e i cavi non devono attraversare i passaggi (D.Lgs. 81/2008, Allegato IV; DM 2 settembre 2021 sulla gestione delle emergenze).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "uscita", "x": 230, "ingombra": true },
+              { "pezzo": "cavi", "x": 20, "x2": 170 },
+              { "pezzo": "persona", "chi": "elena", "x": 112, "rotazione": 32, "espressione": "sorpreso" },
+              { "pezzo": "botta", "x": 150, "y": 280 },
+              { "pezzo": "fumetto", "simbolo": "ahi", "x": 56, "y": 132 }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "regoleEsito": [
+    {
+      "id": "infortunio",
+      "obiettivo": "…ma qualcuno si fa male",
+      "se": { "infortunio": true },
+      "esito": "infortunio",
+      "titolo": "Qualcuno si è fatto male",
+      "feedback": "Anche in ufficio ci si fa male: inciampi e uscite bloccate sono pericoli veri. Guarda le vignette con il timbro rosso."
+    },
+    {
+      "id": "quasi",
+      "obiettivo": "…ma la giornata finisce tra acciacchi e mal di testa",
+      "se": { "quasi": true },
+      "esito": "quasi",
+      "titolo": "Acciacchi in arrivo",
+      "feedback": "Il report va avanti, ma il corpo protesta. I disturbi da videoterminale arrivano piano piano: meglio prevenirli ogni giorno."
+    },
+    {
+      "id": "incompleta",
+      "obiettivo": "…ma il report non è finito",
+      "se": { "lavoro": false },
+      "esito": "incompleta",
+      "titolo": "Il report non è finito",
+      "feedback": "Tutto in ordine… ma il report non c'è! Una storia sicura deve anche raggiungere l'obiettivo."
+    },
+    {
+      "id": "disordine",
+      "obiettivo": "…ma l'uscita di emergenza resta bloccata",
+      "se": { "ordine": false },
+      "esito": "quasi",
+      "titolo": "Un pericolo in agguato",
+      "feedback": "Oggi non è successo niente, ma gli scatoloni bloccano l'uscita di emergenza e i cavi attraversano il passaggio. In un'emergenza vera sarebbe un problema serio."
+    },
+    {
+      "id": "senza-pausa",
+      "obiettivo": "…ma Elena non si stacca mai dallo schermo",
+      "se": { "pausa": false },
+      "esito": "quasi",
+      "titolo": "Ore senza pausa",
+      "feedback": "Il report è finito, ma Elena non ha mai staccato gli occhi dallo schermo. Le pause servono a occhi, schiena e concentrazione."
+    }
+    ,
+    {
+      "id": "sicura",
+      "obiettivo": "…e la giornata finisce in piena forma",
+      "se": {},
+      "esito": "sicura",
+      "titolo": "Storia sicura!",
+      "feedback": "Postazione regolata, pausa al momento giusto, uscita libera e cavi in ordine: il report è pronto ed Elena torna a casa in piena forma."
+    }
+  ],
+  "soluzioneMigliore": ["regola", "lavoro", "pausa", "ordine"],
+  "fonti": [
+    "D.Lgs. 81/2008, Titolo VII e Allegato XXXIV: attrezzature munite di videoterminali (postazione, schermo, illuminazione)",
+    "D.Lgs. 81/2008, art. 175, comma 3: pausa di 15 minuti ogni 120 minuti di applicazione continuativa, se non diversamente previsto dalla contrattazione",
+    "D.Lgs. 81/2008, Allegato IV, punto 1.5: vie e uscite di emergenza",
+    "DM 2 settembre 2021: criteri per la gestione dei luoghi di lavoro in esercizio e in emergenza"
+  ]
+}

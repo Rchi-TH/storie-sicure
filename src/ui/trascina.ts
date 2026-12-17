@@ -29,7 +29,15 @@ interface Trascinamento {
   fantasma: HTMLElement | null;
 }
 
-export function attivaTrascinamento(radice: HTMLElement, opzioni: OpzioniTrascina): void {
+/**
+ * @param segnale quando viene "abortito" (si cambia schermata) tutti gli ascoltatori si staccano da soli
+ */
+export function attivaTrascinamento(
+  radice: HTMLElement,
+  opzioni: OpzioniTrascina,
+  segnale?: AbortSignal,
+): void {
+  const conSegnale = { signal: segnale };
   let attivo: Trascinamento | null = null;
   let evidenziato: Element | null = null;
 
@@ -52,7 +60,7 @@ export function attivaTrascinamento(radice: HTMLElement, opzioni: OpzioniTrascin
       scartoY: e.clientY - r.top,
       fantasma: null,
     };
-  });
+  }, conSegnale);
 
   window.addEventListener('pointermove', (e) => {
     if (!attivo || e.pointerId !== attivo.pointerId) return;
@@ -75,7 +83,7 @@ export function attivaTrascinamento(radice: HTMLElement, opzioni: OpzioniTrascin
       zona?.classList.add('sopra');
       evidenziato = zona;
     }
-  });
+  }, conSegnale);
 
   window.addEventListener('pointerup', (e) => {
     if (!attivo || e.pointerId !== attivo.pointerId) return;
@@ -85,12 +93,12 @@ export function attivaTrascinamento(radice: HTMLElement, opzioni: OpzioniTrascin
     pulisci();
     if (eraTrascinamento) opzioni.suRilascio(idCarta, destinazione);
     else opzioni.suTocco(idCarta);
-  });
+  }, conSegnale);
 
   // Il sistema può annullare il gesto (es. arriva una notifica): annulliamo tutto.
   window.addEventListener('pointercancel', (e) => {
     if (attivo && e.pointerId === attivo.pointerId) pulisci();
-  });
+  }, conSegnale);
 
   // Tastiera: Invio o Spazio su una carta equivalgono a un tocco.
   radice.addEventListener('keydown', (e) => {
@@ -99,7 +107,7 @@ export function attivaTrascinamento(radice: HTMLElement, opzioni: OpzioniTrascin
     if (!elemento) return;
     e.preventDefault();
     opzioni.suTocco(elemento.dataset.carta!);
-  });
+  }, conSegnale);
 
   function pulisci(): void {
     attivo?.fantasma?.remove();

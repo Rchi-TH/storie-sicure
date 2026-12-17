@@ -1,0 +1,654 @@
+{
+  "id": "comunicazione-01",
+  "titolo": "Il progetto in ritardo",
+  "obiettivo": "Consegna il progetto e ritrova l'armonia nel team",
+  "ambientazione": "riunione",
+  "vignette": 4,
+  "statoIniziale": {
+    "conflitto": true,
+    "incontro": false,
+    "compiti": false,
+    "consegnato": false
+  },
+  "personaggi": {
+    "nadia": {
+      "pelle": "#d9a37e",
+      "capelli": "corti",
+      "coloreCapelli": "#5a6f8a",
+      "maglia": "#e0b45a",
+      "pantaloni": "#5c5470",
+      "velo": true
+    },
+    "tommaso": {
+      "pelle": "#f0c7a2",
+      "capelli": "corti",
+      "coloreCapelli": "#a0603a",
+      "maglia": "#7d9fb8",
+      "pantaloni": "#5f7187"
+    },
+    "kofi": {
+      "pelle": "#6e4630",
+      "capelli": "ricci",
+      "coloreCapelli": "#1f1717",
+      "maglia": "#79b38a",
+      "pantaloni": "#55606e"
+    }
+  },
+  "carte": [
+    {
+      "id": "email",
+      "tipo": "azione",
+      "titolo": "Tommaso scrive un'email furiosa, tutta in maiuscolo, in copia a tutti",
+      "etichetta": "email",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "email"
+      },
+      "testo": "Tommaso scrive un'email furiosa, tutta in maiuscolo, e mette in copia l'intero ufficio: «IL RITARDO È COLPA DI KOFI!». Kofi si sente umiliato davanti a tutti.",
+      "esito": "infortunio",
+      "effetti": {
+        "conflitto": true
+      },
+      "lezione": "Per un conflitto l'email non è lo strumento giusto: il tono si fraintende e le copie a tutti mettono le persone alla gogna. Meglio parlarne di persona.",
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "tavolo",
+            "x": 30,
+            "x2": 270
+          },
+          {
+            "pezzo": "portatile",
+            "x": 150,
+            "y": 222
+          },
+          {
+            "pezzo": "persona",
+            "chi": "tommaso",
+            "x": 62,
+            "espressione": "arrabbiato"
+          },
+          {
+            "pezzo": "persona",
+            "chi": "kofi",
+            "x": 238,
+            "verso": "sx",
+            "espressione": "triste"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "maiuscolo",
+            "x": 150,
+            "y": 168
+          }
+        ]
+      }
+    },
+    {
+      "id": "incontro",
+      "tipo": "personaggio",
+      "titolo": "Nadia li invita a parlarne di persona",
+      "etichetta": "Nadia",
+      "aspetto": {
+        "forma": "badge",
+        "chi": "nadia"
+      },
+      "testo": "Nadia, la responsabile, si accorge della tensione e invita Tommaso e Kofi a parlarne insieme, a voce, in una saletta tranquilla.",
+      "esito": "ok",
+      "effetti": {
+        "incontro": true
+      },
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "tavolo",
+            "x": 30,
+            "x2": 270
+          },
+          {
+            "pezzo": "persona",
+            "chi": "tommaso",
+            "x": 56,
+            "scala": 0.85,
+            "espressione": "preoccupato"
+          },
+          {
+            "pezzo": "persona",
+            "chi": "kofi",
+            "x": 244,
+            "scala": 0.85,
+            "verso": "sx",
+            "espressione": "preoccupato"
+          },
+          {
+            "pezzo": "persona",
+            "chi": "nadia",
+            "x": 150,
+            "scala": 0.92,
+            "posa": "su",
+            "espressione": "contento"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "parla",
+            "x": 150,
+            "y": 140
+          }
+        ]
+      }
+    },
+    {
+      "id": "ascolto",
+      "tipo": "azione",
+      "titolo": "Ognuno racconta il suo punto di vista e l'altro ascolta senza interrompere",
+      "etichetta": "ascolto",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "ascolto"
+      },
+      "testo": "A turno, Tommaso e Kofi raccontano come hanno vissuto il ritardo. L'altro ascolta senza interrompere e fa domande per capire. Scoprono che mancava un'informazione a tutti e due.",
+      "esito": "ok",
+      "effetti": {
+        "conflitto": false
+      },
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "tavolo",
+            "x": 30,
+            "x2": 270
+          },
+          {
+            "pezzo": "persona",
+            "chi": "tommaso",
+            "x": 66,
+            "posa": "indica",
+            "espressione": "contento"
+          },
+          {
+            "pezzo": "persona",
+            "chi": "kofi",
+            "x": 234,
+            "verso": "sx",
+            "espressione": "contento"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "parla",
+            "x": 84,
+            "y": 136
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "ascolto",
+            "x": 222,
+            "y": 136
+          }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": {
+            "incontro": false
+          },
+          "testo": "Provano a chiarirsi in chat, con messaggi brevi e di corsa: ogni frase viene letta nel modo peggiore. Il malinteso cresce.",
+          "esito": "quasi",
+          "lezione": "Per i temi delicati scegli il canale giusto: a voce o almeno in videochiamata. In chat mancano tono di voce ed espressioni, e ci si fraintende facilmente.",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "tavolo",
+                "x": 30,
+                "x2": 270
+              },
+              {
+                "pezzo": "portatile",
+                "x": 96,
+                "y": 222
+              },
+              {
+                "pezzo": "portatile",
+                "x": 204,
+                "y": 222
+              },
+              {
+                "pezzo": "persona",
+                "chi": "tommaso",
+                "x": 48,
+                "espressione": "preoccupato"
+              },
+              {
+                "pezzo": "persona",
+                "chi": "kofi",
+                "x": 252,
+                "verso": "sx",
+                "espressione": "preoccupato"
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "dubbio",
+                "x": 150,
+                "y": 150
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "compiti",
+      "tipo": "azione",
+      "titolo": "Si dividono i compiti in un documento condiviso",
+      "etichetta": "compiti",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "documento"
+      },
+      "testo": "Insieme scrivono in un documento condiviso chi fa cosa e entro quando. Ognuno sa esattamente qual è la sua parte.",
+      "esito": "ok",
+      "effetti": {
+        "compiti": true
+      },
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "tavolo",
+            "x": 30,
+            "x2": 270
+          },
+          {
+            "pezzo": "documento",
+            "x": 150,
+            "y": 190
+          },
+          {
+            "pezzo": "persona",
+            "chi": "tommaso",
+            "x": 58,
+            "espressione": "felice"
+          },
+          {
+            "pezzo": "persona",
+            "chi": "kofi",
+            "x": 242,
+            "verso": "sx",
+            "espressione": "felice"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "spunta",
+            "x": 150,
+            "y": 128
+          }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": {
+            "conflitto": true
+          },
+          "testo": "Si dividono i compiti, ma senza guardarsi in faccia: ognuno si prende la sua parte e il malumore resta.",
+          "esito": "quasi",
+          "lezione": "Organizzarsi non basta se il conflitto resta aperto: prima ci si chiarisce, poi ci si divide il lavoro.",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "tavolo",
+                "x": 30,
+                "x2": 270
+              },
+              {
+                "pezzo": "documento",
+                "x": 150,
+                "y": 190
+              },
+              {
+                "pezzo": "persona",
+                "chi": "tommaso",
+                "x": 58,
+                "espressione": "arrabbiato"
+              },
+              {
+                "pezzo": "persona",
+                "chi": "kofi",
+                "x": 242,
+                "verso": "sx",
+                "espressione": "triste"
+              },
+              {
+                "pezzo": "segni",
+                "simbolo": "litigio",
+                "x": 150,
+                "y": 120
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lavoro",
+      "tipo": "azione",
+      "titolo": "Il team lavora al progetto",
+      "etichetta": "lavoro",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "portatile"
+      },
+      "testo": "Ognuno lavora sulla sua parte e si aiutano quando serve: il progetto viene consegnato in tempo.",
+      "esito": "ok",
+      "effetti": {
+        "consegnato": true
+      },
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "tavolo",
+            "x": 30,
+            "x2": 270
+          },
+          {
+            "pezzo": "portatile",
+            "x": 110,
+            "y": 222
+          },
+          {
+            "pezzo": "portatile",
+            "x": 190,
+            "y": 222
+          },
+          {
+            "pezzo": "persona",
+            "chi": "tommaso",
+            "x": 50,
+            "espressione": "felice"
+          },
+          {
+            "pezzo": "persona",
+            "chi": "kofi",
+            "x": 250,
+            "verso": "sx",
+            "espressione": "felice"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "intesa",
+            "x": 150,
+            "y": 150
+          }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": {
+            "consegnato": true
+          },
+          "testo": "Il progetto è già consegnato.",
+          "esito": "neutro",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "tavolo",
+                "x": 30,
+                "x2": 270
+              },
+              {
+                "pezzo": "persona",
+                "chi": "tommaso",
+                "x": 70,
+                "espressione": "contento"
+              },
+              {
+                "pezzo": "persona",
+                "chi": "kofi",
+                "x": 230,
+                "verso": "sx",
+                "espressione": "contento"
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "zzz",
+                "x": 150,
+                "y": 150
+              }
+            ]
+          }
+        },
+        {
+          "se": {
+            "conflitto": true
+          },
+          "testo": "Lavorano ognuno per conto suo, senza parlarsi: doppioni, pezzi mancanti e altro ritardo.",
+          "esito": "quasi",
+          "lezione": "Un conflitto lasciato aperto pesa sul lavoro di tutti: si comunica meno, si sbaglia di più e cresce lo stress.",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "tavolo",
+                "x": 30,
+                "x2": 270
+              },
+              {
+                "pezzo": "portatile",
+                "x": 110,
+                "y": 222
+              },
+              {
+                "pezzo": "portatile",
+                "x": 190,
+                "y": 222
+              },
+              {
+                "pezzo": "persona",
+                "chi": "tommaso",
+                "x": 50,
+                "espressione": "arrabbiato"
+              },
+              {
+                "pezzo": "persona",
+                "chi": "kofi",
+                "x": 250,
+                "verso": "sx",
+                "espressione": "arrabbiato"
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "tempesta",
+                "x": 150,
+                "y": 150
+              }
+            ]
+          }
+        },
+        {
+          "se": {
+            "compiti": false
+          },
+          "testo": "Vanno d'accordo, ma nessuno sa bene chi fa cosa: in due rifanno la stessa parte e un pezzo resta scoperto.",
+          "esito": "quasi",
+          "lezione": "Compiti e scadenze chiari, scritti in un posto che tutti vedono, evitano doppioni e incomprensioni.",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "tavolo",
+                "x": 30,
+                "x2": 270
+              },
+              {
+                "pezzo": "portatile",
+                "x": 110,
+                "y": 222
+              },
+              {
+                "pezzo": "portatile",
+                "x": 190,
+                "y": 222
+              },
+              {
+                "pezzo": "persona",
+                "chi": "tommaso",
+                "x": 50,
+                "espressione": "preoccupato"
+              },
+              {
+                "pezzo": "persona",
+                "chi": "kofi",
+                "x": 250,
+                "verso": "sx",
+                "espressione": "preoccupato"
+              },
+              {
+                "pezzo": "fumetto",
+                "simbolo": "dubbio",
+                "x": 150,
+                "y": 150
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "battuta",
+      "tipo": "scena",
+      "titolo": "Kofi scrive una battuta su Tommaso nella chat di gruppo",
+      "etichetta": "battuta",
+      "aspetto": {
+        "forma": "tessera",
+        "icona": "tempesta"
+      },
+      "testo": "Con il conflitto ancora aperto, Kofi risponde nella chat di gruppo con una battuta pungente su Tommaso. Qualcuno ride, Tommaso ci resta male.",
+      "esito": "infortunio",
+      "effetti": {
+        "conflitto": true
+      },
+      "lezione": "Le battute taglienti, soprattutto per iscritto e davanti al gruppo, feriscono e alimentano il conflitto. Se qualcosa non va, meglio dirlo con rispetto e in privato.",
+      "scena": {
+        "elementi": [
+          {
+            "pezzo": "tavolo",
+            "x": 30,
+            "x2": 270
+          },
+          {
+            "pezzo": "portatile",
+            "x": 150,
+            "y": 222
+          },
+          {
+            "pezzo": "persona",
+            "chi": "kofi",
+            "x": 62,
+            "espressione": "contento"
+          },
+          {
+            "pezzo": "persona",
+            "chi": "tommaso",
+            "x": 238,
+            "verso": "sx",
+            "espressione": "triste"
+          },
+          {
+            "pezzo": "fumetto",
+            "simbolo": "tempesta",
+            "x": 222,
+            "y": 134
+          }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": {
+            "conflitto": false
+          },
+          "testo": "Ora che si sono chiariti, Kofi scrive in chat una battuta affettuosa sul progetto: ridono tutti, Tommaso per primo.",
+          "esito": "ok",
+          "scena": {
+            "elementi": [
+              {
+                "pezzo": "tavolo",
+                "x": 30,
+                "x2": 270
+              },
+              {
+                "pezzo": "portatile",
+                "x": 150,
+                "y": 222
+              },
+              {
+                "pezzo": "persona",
+                "chi": "kofi",
+                "x": 62,
+                "espressione": "felice"
+              },
+              {
+                "pezzo": "persona",
+                "chi": "tommaso",
+                "x": 238,
+                "verso": "sx",
+                "espressione": "felice"
+              },
+              {
+                "pezzo": "segni",
+                "simbolo": "cuori",
+                "x": 150,
+                "y": 150
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "regoleEsito": [
+    {
+      "id": "rottura",
+      "obiettivo": "…ma il team si spacca",
+      "se": {
+        "infortunio": true
+      },
+      "esito": "infortunio",
+      "titolo": "Il team si spacca",
+      "feedback": "Qualcuno è stato ferito davanti a tutti. Le ferite nei rapporti non si vedono, ma restano: guarda le vignette con il timbro rosso."
+    },
+    {
+      "id": "tensione",
+      "obiettivo": "…ma resta la tensione",
+      "se": {
+        "quasi": true
+      },
+      "esito": "quasi",
+      "titolo": "Tensione nell'aria",
+      "feedback": "Nessuna rottura, ma il clima è pesante. La tensione che non si scioglie diventa stress, errori e malumore."
+    },
+    {
+      "id": "incompleta",
+      "obiettivo": "…ma il progetto non viene consegnato",
+      "se": {
+        "consegnato": false
+      },
+      "esito": "incompleta",
+      "titolo": "Il progetto è ancora fermo",
+      "feedback": "Tante buone intenzioni… ma il progetto non è stato consegnato! Una storia riuscita deve anche raggiungere l'obiettivo."
+    },
+    {
+      "id": "armonia",
+      "obiettivo": "…e il team ne esce più unito",
+      "se": {},
+      "esito": "sicura",
+      "titolo": "Squadra unita!",
+      "feedback": "Parlarne di persona, ascoltarsi davvero e dividersi i compiti con chiarezza: il conflitto si è sciolto e il progetto è consegnato."
+    }
+  ],
+  "soluzioneMigliore": [
+    "incontro",
+    "ascolto",
+    "compiti",
+    "lavoro"
+  ],
+  "fonti": [
+    "D.Lgs. 81/2008, art. 28: la valutazione dei rischi comprende lo stress lavoro-correlato",
+    "Accordo europeo dell'8 ottobre 2004 sullo stress lavoro-correlato, recepito dall'Accordo interconfederale del 9 giugno 2008",
+    "Contenuti su comunicazione e gestione dei conflitti: buone pratiche organizzative, non obblighi di legge"
+  ]
+}

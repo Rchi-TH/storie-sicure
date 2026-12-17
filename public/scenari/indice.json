@@ -1,0 +1,18 @@
+{
+  "titolo": "Storie Sicure",
+  "sottotitolo": "Componi la storia più sicura, una vignetta alla volta",
+  "sezioni": [
+    {
+      "id": "sicurezza",
+      "titolo": "Sicurezza",
+      "descrizione": "I rischi concreti dei luoghi di lavoro: protezioni, procedure, attrezzature.",
+      "livelli": ["magazzino-01", "cantiere-01", "ufficio-01", "officina-01", "laboratorio-01"]
+    },
+    {
+      "id": "comportamenti",
+      "titolo": "Comportamenti",
+      "descrizione": "Comunicazione, rispetto e benessere: i rischi che non si vedono ma si sentono.",
+      "livelli": ["comunicazione-01", "rischi-invisibili-01"]
+    }
+  ]
+}

@@ -23,32 +23,40 @@ export type TipoCarta = 'azione' | 'personaggio' | 'oggetto' | 'scena';
 /** Aspetto di un personaggio. Un'azienda può cambiare colori e capelli dal JSON. */
 export interface Personaggio {
   pelle: string;
-  capelli: 'ricci' | 'coda' | 'corti';
+  capelli: 'ricci' | 'coda' | 'corti' | 'lunghi' | 'rasati';
   coloreCapelli: string;
   maglia: string;
   pantaloni: string;
   baffi?: boolean;
+  barba?: boolean;
+  /** Velo che copre i capelli (hijab). */
+  velo?: boolean;
+  /** Che DPI indossa: cantiere (casco e gilet), laboratorio (camice, occhiali, guanti), officina (occhiali e guanti). */
+  dpiTipo?: 'cantiere' | 'laboratorio' | 'officina';
   /** Indossa sempre i DPI (es. la carrellista). */
   dpiSempre?: boolean;
   /** Nome dell'interruttore che dice se indossa i DPI (es. "dpi"). */
   dpiFlag?: string;
 }
 
-export type Espressione = 'felice' | 'contento' | 'preoccupato' | 'arrabbiato';
+export type Espressione = 'felice' | 'contento' | 'preoccupato' | 'arrabbiato' | 'triste' | 'sorpreso';
 
 /** Un pezzo del kit da mettere in una vignetta. Coordinate: vignetta 300×330, pavimento a y=292. */
 export interface ElementoScena {
+  /**
+   * Il pezzo da disegnare. Persone e oggetti generici: persona, fumetto, segni, botta, scatola, pallet.
+   * Magazzino: carrello, camion, transenna, cartello. Cantiere: tetto, parapetto, ancoraggio, fune, vento, ambulanza.
+   * Ufficio: postazione, finestra, cavi, uscita. Officina: macchina, sezionatore.
+   * Laboratorio: bancone, flacone, cappa, caffe. Riunione: tavolo, documento, portatile.
+   */
   pezzo:
-    | 'persona'
-    | 'carrello'
-    | 'camion'
-    | 'pallet'
-    | 'scatola'
-    | 'transenna'
-    | 'cartello'
-    | 'fumetto'
-    | 'segni'
-    | 'botta';
+    | 'persona' | 'fumetto' | 'segni' | 'botta' | 'scatola' | 'pallet'
+    | 'carrello' | 'camion' | 'transenna' | 'cartello'
+    | 'tetto' | 'parapetto' | 'ancoraggio' | 'fune' | 'vento' | 'ambulanza'
+    | 'postazione' | 'finestra' | 'cavi' | 'uscita'
+    | 'macchina' | 'sezionatore'
+    | 'bancone' | 'flacone' | 'cappa' | 'caffe'
+    | 'tavolo' | 'documento' | 'portatile';
   x?: number;
   y?: number;
   scala?: number;
@@ -56,24 +64,53 @@ export interface ElementoScena {
   se?: Condizione;
   /** Per "persona": chi è (chiave di "personaggi"). Per "carrello": chi guida. */
   chi?: string;
-  posa?: 'normale' | 'su' | 'porta';
+  posa?: 'normale' | 'su' | 'porta' | 'seduto' | 'indica';
   espressione?: Espressione;
   verso?: 'dx' | 'sx';
   /** Forza DPI sì/no. Se manca, decide il personaggio (dpiSempre / dpiFlag). */
   dpi?: boolean;
+  /** Persona: schiena curva (postura sbagliata). */
+  curvo?: boolean;
+  /** Persona: rotazione in gradi (es. chi scivola). */
+  rotazione?: number;
+  /** Persona: indossa l'imbracatura anticaduta. */
+  imbracatura?: boolean;
   /** Carrello: porta un pallet carico? */
   carico?: boolean;
   /** Carrello: il carico si inclina pericolosamente. */
   inclinato?: boolean;
-  /** Fumetto: spunta | cuore | chiave | orologio | dubbio | attenzione | ahi | zzz. Segni: gioia | movimento | agitazione | sudore. */
+  /** Fumetto: simbolo dentro (spunta, cuore, chiave, orologio, dubbio, attenzione, ahi, zzz, telefono, email, tempesta, intesa, parla, ascolto, bilancia, euro, idea, maiuscolo). Segni: gioia, movimento, agitazione, sudore, schegge, vapori, litigio, cuori. */
   simbolo?: string;
-  /** Transenna: punto di arrivo. */
+  /** Transenna, tetto, parapetto, cavi, bancone, tavolo: punto di arrivo orizzontale. Fune: punto di arrivo. */
   x2?: number;
+  y2?: number;
+  /** Postazione: schermo e sedia regolati. */
+  regolata?: boolean;
+  /** Finestra: raggi di sole che abbagliano. */
+  bagliore?: boolean;
+  /** Cavi: raccolti nella canalina. */
+  ordinati?: boolean;
+  /** Uscita di emergenza: bloccata da scatoloni. */
+  ingombra?: boolean;
+  /** Macchina: carter di protezione montato. */
+  protezione?: boolean;
+  /** Macchina, cappa: accesa. */
+  accesa?: boolean;
+  /** Sezionatore: bloccato con lucchetto e cartellino. */
+  bloccato?: boolean;
+  /** Flacone: ha l'etichetta con il pittogramma di pericolo. */
+  etichetta?: boolean;
+  /** Flacone: colore del liquido. */
+  tinta?: string;
+  /** Fune: tesa (trattiene qualcuno). */
+  tesa?: boolean;
 }
 
 export interface Scena {
   /** Colore di sfondo. Se manca, dipende dall'esito della vignetta. */
   colore?: string;
+  /** Ambiente dello sfondo (magazzino, cantiere, ufficio, officina, laboratorio, riunione). Se manca, quello del livello. */
+  sfondo?: string;
   elementi: ElementoScena[];
 }
 

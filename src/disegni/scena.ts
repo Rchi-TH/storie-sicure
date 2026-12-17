@@ -11,6 +11,29 @@ import type {
   Stato,
 } from '../engine/tipi';
 import {
+  ambulanza,
+  ancoraggio,
+  bancone,
+  caffe,
+  cappa,
+  cavi,
+  documento,
+  finestra,
+  flacone,
+  fune,
+  macchina,
+  parapetto,
+  portatile,
+  postazione,
+  sezionatore,
+  tavolo,
+  tetto,
+  uscita,
+  vento,
+} from './oggetti';
+import { sfondo } from './sfondi';
+import {
+  SIMBOLI,
   COLORI,
   INK,
   botta,
@@ -54,6 +77,8 @@ interface ContestoDisegno {
  */
 export function disegnaVignetta(opzioni: {
   id: string;
+  /** Ambiente del livello: decide lo sfondo se la scena non ne indica uno. */
+  ambiente: string;
   scena?: Scena;
   immagine?: string;
   esito: EsitoVignetta;
@@ -90,7 +115,7 @@ export function disegnaVignetta(opzioni: {
   <svg viewBox="0 0 300 330" aria-hidden="true">
     <clipPath id="taglio-${id}"><path d="${CORNICE}"/></clipPath>
     <g clip-path="url(#taglio-${id})">
-      ${sfondoMagazzino(colore, id)}
+      ${sfondo(scena?.sfondo ?? opzioni.ambiente, colore, id)}
       ${pezzi}
     </g>
     <path d="${CORNICE}" fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>
@@ -118,6 +143,7 @@ function disegnaElemento(el: ElementoScena, ctx: ContestoDisegno): string {
       return persona(p, {
         x, y, scala: el.scala, verso: el.verso, posa: el.posa, espressione: el.espressione,
         dpi: haDpi(el, p, ctx.stato),
+        curvo: el.curvo, rotazione: el.rotazione, imbracatura: el.imbracatura,
       });
     }
     case 'carrello': {
@@ -147,6 +173,49 @@ function disegnaElemento(el: ElementoScena, ctx: ContestoDisegno): string {
       return segni(x, y, el.simbolo ?? 'gioia');
     case 'botta':
       return botta(x, y);
+    // --- cantiere ---
+    case 'tetto':
+      return tetto(x, el.x2 ?? 300, y);
+    case 'parapetto':
+      return parapetto(x, el.x2 ?? x + 136, y);
+    case 'ancoraggio':
+      return ancoraggio(x, y);
+    case 'fune':
+      return fune(x, y, el.x2 ?? x + 60, el.y2 ?? y, el.tesa ?? false);
+    case 'vento':
+      return vento(x, y);
+    case 'ambulanza':
+      return ambulanza(x, y, el.scala ?? 1);
+    // --- ufficio ---
+    case 'postazione':
+      return postazione(x, y, el.regolata ?? false);
+    case 'finestra':
+      return finestra(x, y, el.bagliore ?? false);
+    case 'cavi':
+      return cavi(x, el.x2 ?? x + 120, y, el.ordinati ?? false);
+    case 'uscita':
+      return uscita(x, y, el.ingombra ?? false);
+    // --- officina ---
+    case 'macchina':
+      return macchina(x, y, el.protezione ?? true, el.accesa ?? false);
+    case 'sezionatore':
+      return sezionatore(x, y, el.bloccato ?? false);
+    // --- laboratorio ---
+    case 'bancone':
+      return bancone(x, el.x2 ?? x + 160, y);
+    case 'flacone':
+      return flacone(x, y, el.etichetta ?? true, el.tinta, (el.scala ?? 1) > 1);
+    case 'cappa':
+      return cappa(x, y, el.accesa ?? false);
+    case 'caffe':
+      return caffe(x, y);
+    // --- riunione ---
+    case 'tavolo':
+      return tavolo(x, el.x2 ?? x + 160, y);
+    case 'documento':
+      return documento(x, y);
+    case 'portatile':
+      return portatile(x, y);
     default:
       return '';
   }
@@ -158,27 +227,6 @@ function haDpi(el: ElementoScena, p: Personaggio, stato: Stato): boolean {
   if (p.dpiSempre) return true;
   if (p.dpiFlag) return stato[p.dpiFlag] ?? false;
   return false;
-}
-
-/** Sfondo: colore pieno, retino a puntini in un angolo, scaffali leggeri, pavimento. */
-function sfondoMagazzino(colore: string, id: string): string {
-  return `
-    <defs>
-      <pattern id="retino-${id}" width="9" height="9" patternUnits="userSpaceOnUse">
-        <circle cx="4.5" cy="4.5" r="1.6" fill="${INK}" opacity="0.13"/>
-      </pattern>
-      <linearGradient id="sfuma-${id}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fff"/><stop offset="0.6" stop-color="#fff" stop-opacity="0"/>
-      </linearGradient>
-      <mask id="maschera-${id}"><rect width="300" height="330" fill="url(#sfuma-${id})"/></mask>
-    </defs>
-    <rect width="300" height="330" fill="${colore}" class="sfondo-colore"/>
-    <rect width="300" height="330" fill="url(#retino-${id})" mask="url(#maschera-${id})"/>
-    <g stroke="${INK}" stroke-width="3" opacity="0.16" fill="none">
-      <path d="M20 40 V250 M120 40 V250 M180 40 V250 M280 40 V250"/>
-      <path d="M20 100 H120 M20 170 H120 M180 100 H280 M180 170 H280"/>
-    </g>
-    <path d="M0 262 H300" stroke="${INK}" stroke-width="3" opacity="0.3"/>`;
 }
 
 /** Timbro nell'angolo che riassume l'esito senza parole. */
@@ -210,9 +258,17 @@ export function disegnaCarta(
   }
   if (aspetto.forma === 'badge') {
     const p = personaggi[aspetto.chi ?? ''] ?? SCONOSCIUTO;
+    // Nel ritratto, chi indossa sempre i DPI li mostra secondo il tipo di lavoro.
+    const tipo = p.dpiTipo ?? 'cantiere';
+    const conDpi = !!p.dpiSempre;
+    const colorePetto = !conDpi ? p.maglia : tipo === 'cantiere' ? COLORI.altaVis : tipo === 'laboratorio' ? '#f7f4ee' : p.maglia;
     const ritratto =
-      testa(p, { cx: 0, cy: -20, espressione: 'contento', casco: !!p.dpiSempre }) +
-      `<path d="M-30 30 Q-30 14 0 14 Q30 14 30 30" fill="${p.dpiSempre ? COLORI.altaVis : p.maglia}" stroke="${INK}" stroke-width="4"/>`;
+      testa(p, {
+        cx: 0, cy: -20, espressione: 'contento',
+        casco: conDpi && tipo === 'cantiere',
+        occhiali: conDpi && tipo !== 'cantiere',
+      }) +
+      `<path d="M-30 30 Q-30 14 0 14 Q30 14 30 30" fill="${colorePetto}" stroke="${INK}" stroke-width="4"/>`;
     const extra = aspetto.icona ? `<g transform="translate(92,96) scale(0.8)">${iconaPiccola(aspetto.icona)}</g>` : '';
     return `
     <svg viewBox="0 0 118 130" aria-hidden="true">
@@ -237,7 +293,12 @@ export function disegnaCarta(
   </svg>`;
 }
 
-/** Icone grandi per le tessere. */
+/**
+ * Icone grandi per le tessere. Si può usare:
+ * - un'icona disegnata apposta (dpi, transenna, carrello, scatola, orologio, parapetto, imbracatura,
+ *   tetto, postazione, finestra, uscita, sezionatore, macchina, occhiali, sensore, cappa, flacone, etichetta, documento, caffe, portatile);
+ * - oppure il nome di un simbolo dei fumetti (telefono, email, tempesta, bilancia, euro, ascolto…).
+ */
 function iconaTessera(nome: string): string {
   switch (nome) {
     case 'dpi':
@@ -258,8 +319,61 @@ function iconaTessera(nome: string): string {
         <path d="M-22 -26 l-6 -8 M22 -26 l6 -8 M0 -30 v-10" stroke="${COLORI.rosso}" stroke-width="4" stroke-linecap="round"/>`;
     case 'orologio':
       return `<g transform="scale(1.5)">${iconaPiccola('orologio')}</g>`;
+    case 'parapetto':
+      return `<g transform="translate(-40,36)">${parapetto(4, 76, 0)}</g>`;
+    case 'imbracatura':
+      return `<g transform="scale(0.9)">
+        <path d="M-22 -36 L16 30 M22 -36 L-16 30" stroke="#b5452f" stroke-width="9" stroke-linecap="round"/>
+        <path d="M-30 18 H30" stroke="#b5452f" stroke-width="10" stroke-linecap="round"/>
+        <circle cx="0" cy="-6" r="7" fill="${COLORI.metallo}" stroke="${INK}" stroke-width="3"/>
+        <path d="M0 -13 V-40" stroke="#d98b3a" stroke-width="5"/><circle cx="0" cy="-44" r="6" fill="none" stroke="${INK}" stroke-width="4"/></g>`;
+    case 'tetto':
+      // tetto con un martello
+      return `<g transform="translate(-36,-14) scale(0.42)">${tetto(0, 150, 40).replace(/height="400"/, 'height="80"')}</g>
+        <g transform="translate(14,-18) rotate(-35)">
+          <rect x="-4" y="-6" width="8" height="46" rx="3" fill="${COLORI.legno}" stroke="${INK}" stroke-width="3.5"/>
+          <rect x="-16" y="-18" width="32" height="14" rx="3" fill="${COLORI.metallo}" stroke="${INK}" stroke-width="3.5"/>
+        </g>`;
+    case 'vento':
+      return `<g transform="translate(8,0) scale(0.62)">${vento(0, 0)}</g>`;
+    case 'postazione':
+      return `<g transform="translate(18,40) scale(0.45)">${postazione(0, 0, true)}</g>`;
+    case 'finestra':
+      return `<g transform="translate(-34,-38) scale(0.7)">${finestra(0, 0, true)}</g>`;
+    case 'uscita':
+      return `<g transform="translate(0,44) scale(0.48)">${uscita(0, 0, false)}</g>`;
+    case 'sezionatore':
+      return `<g transform="translate(-6,22) scale(1.05)">${sezionatore(0, 0, true)}</g>`;
+    case 'macchina':
+      return `<g transform="translate(0,42) scale(0.36)">${macchina(0, 0, true, false)}</g>`;
+    case 'occhiali':
+      return `<g transform="scale(1.3)">
+        <path d="M-30 -4 h-8 M30 -4 h8" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>
+        <rect x="-30" y="-14" width="26" height="20" rx="8" fill="rgba(200,230,250,0.7)" stroke="${INK}" stroke-width="4"/>
+        <rect x="4" y="-14" width="26" height="20" rx="8" fill="rgba(200,230,250,0.7)" stroke="${INK}" stroke-width="4"/>
+        <path d="M-4 -6 h8" stroke="${INK}" stroke-width="4"/>
+        <path d="M-26 14 q-4 14 8 16 h8 v-14 z M26 14 q4 14 -8 16 h-8 v-14 z" fill="#8a7a6a" stroke="${INK}" stroke-width="3"/></g>`;
+    case 'sensore':
+      return `<rect x="-26" y="-22" width="52" height="40" rx="6" fill="#c9cfc4" stroke="${INK}" stroke-width="4"/>
+        <path d="M-14 -2 q7 -10 14 0 t14 0" fill="none" stroke="${INK}" stroke-width="3.5"/>
+        <path d="M-30 -30 L30 26 M30 -30 L-30 26" stroke="${COLORI.rosso}" stroke-width="7" stroke-linecap="round"/>`;
+    case 'cappa':
+      return `<g transform="translate(0,52) scale(0.42)">${cappa(0, 0, true)}</g>`;
+    case 'flacone':
+      return `<g transform="translate(-12,34)">${flacone(0, 0, true, '#d6a46a')}</g>
+        <g transform="translate(18,34) scale(0.8)">${flacone(0, 0, true)}</g>`;
+    case 'etichetta':
+      return `<g transform="translate(0,36) scale(1.2)">${flacone(0, 0, true, '#8fc0a8')}</g>
+        <path d="M14 -24 l14 -10" stroke="${COLORI.verde}" stroke-width="5" stroke-linecap="round"/>`;
+    case 'documento':
+      return `<g transform="scale(1.2)">${documento(0, 0)}</g>`;
+    case 'caffe':
+      return `<g transform="translate(0,18) scale(1.8)">${caffe(0, 0)}</g>`;
+    case 'portatile':
+      return `<g transform="translate(0,22) scale(1.2)">${portatile(0, 0)}</g>`;
     default:
-      return iconaPiccola('dubbio');
+      // Qualunque simbolo dei fumetti, ingrandito.
+      return SIMBOLI[nome] ? `<g transform="scale(1.7)">${SIMBOLI[nome]}</g>` : iconaPiccola('dubbio');
   }
 }
 

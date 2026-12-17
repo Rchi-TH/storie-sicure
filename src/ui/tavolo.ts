@@ -14,6 +14,8 @@ import type { Carta, RegolaEsito, RisultatoStoria, Scenario } from '../engine/ti
 import { DEFINIZIONI_GLOBALI } from '../disegni/kit';
 import { casella, medaglione, pallino, scenaFesta } from '../disegni/premi';
 import { disegnaCarta, disegnaVignetta, disegnaVignettaVuota } from '../disegni/scena';
+import { nomeAmbiente } from './menu';
+import { esc } from './testo';
 import { attivaTrascinamento, type Destinazione } from './trascina';
 
 const BASE = import.meta.env.BASE_URL;
@@ -29,7 +31,13 @@ const ESITO_A_PAROLE = {
   neutro: '',
 } as const;
 
-export function montaTavolo(radice: HTMLElement, scenario: Scenario): void {
+/**
+ * Mostra un livello.
+ * @param segnale quando viene "abortito" (si torna al menu) tutti gli ascoltatori si staccano da soli
+ */
+export function montaTavolo(radice: HTMLElement, scenario: Scenario, segnale: AbortSignal): void {
+  const conSegnale = { signal: segnale };
+  segnale.addEventListener('abort', () => window.clearTimeout(timerPopup));
   // La sequenza è ciò che il giocatore compone: per ogni vignetta l'id della carta, o null.
   let sequenza: (string | null)[] = Array(scenario.vignette).fill(null);
   // Cosa mostrava ogni vignetta l'ultima volta: serve per animare solo quelle che cambiano.
@@ -52,6 +60,10 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario): void {
   radice.innerHTML = `
     ${DEFINIZIONI_GLOBALI}
     <main class="tavolo">
+      <nav class="barra">
+        <a class="indietro" href="#/">← Tutti i livelli</a>
+        <span class="titolo-livello">${esc(scenario.titolo)} · ${esc(nomeAmbiente(scenario.ambientazione))}</span>
+      </nav>
       <header class="intestazione" aria-live="polite"></header>
 
       <section class="striscia" aria-label="Le vignette della storia"
@@ -67,6 +79,7 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario): void {
         <p>Questo gioco è uno strumento di sensibilizzazione e non sostituisce
         la formazione obbligatoria sulla sicurezza sul lavoro.</p>
         <button type="button" class="link-azzera" data-azione="azzera">Azzera i progressi</button>
+        <a class="link-azzera" href="#/galleria/${encodeURIComponent(scenario.id)}">Galleria delle scene</a>
       </footer>
     </main>
     <div class="popup" hidden></div>
@@ -111,27 +124,31 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario): void {
         pulsante!.textContent = 'Azzera i progressi';
         break;
     }
-  });
+  }, conSegnale);
 
   // Clic sullo sfondo scuro o tasto Esc: chiude il pop-up.
   popup.addEventListener('click', (e) => {
     if (e.target === popup) chiudiPopup();
-  });
+  }, conSegnale);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !popup.hidden) chiudiPopup();
-  });
+  }, conSegnale);
 
-  attivaTrascinamento(radice, {
-    suRilascio: (id, destinazione) => sposta(id, destinazione),
-    suTocco: (id) => {
-      if (sequenza.includes(id)) {
-        sposta(id, { tipo: 'mazzo' }); // toccata in una vignetta → torna nel mazzo
-      } else {
-        const libera = sequenza.indexOf(null);
-        if (libera >= 0) sposta(id, { tipo: 'vignetta', indice: libera });
-      }
+  attivaTrascinamento(
+    radice,
+    {
+      suRilascio: (id, destinazione) => sposta(id, destinazione),
+      suTocco: (id) => {
+        if (sequenza.includes(id)) {
+          sposta(id, { tipo: 'mazzo' }); // toccata in una vignetta → torna nel mazzo
+        } else {
+          const libera = sequenza.indexOf(null);
+          if (libera >= 0) sposta(id, { tipo: 'vignetta', indice: libera });
+        }
+      },
     },
-  });
+    segnale,
+  );
 
   disegna();
 
@@ -245,6 +262,7 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario): void {
                  title="${esc(v.testo)}">
               ${disegnaVignetta({
                 id: `v${i}`,
+                ambiente: scenario.ambientazione,
                 scena: v.scena,
                 immagine: v.immagine,
                 esito: v.esito,
@@ -368,17 +386,4 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario): void {
         <span class="etichetta">${esc(carta.etichetta)}</span>
       </div>`;
   }
-}
-
-/**
- * Evita che un testo dello scenario venga interpretato come HTML.
- * Importante perché i file JSON li modificheranno le aziende.
- */
-function esc(testo: string): string {
-  return testo
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
 }

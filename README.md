@@ -8,7 +8,21 @@ Un puzzle narrativo a vignette sulla sicurezza sul lavoro: componi la storia sce
 
 ## Stato
 
-Milestone attuale: **M3, obiettivi e finali**. Il primo livello, "Il camion delle 8" (magazzino), è giocabile con vignette disegnate, carte senza testo, obiettivi scritti e una finestra con il finale. Vedi [ROADMAP.md](ROADMAP.md).
+Milestone attuale: **M4, sette livelli e menu**. Il gioco si apre con un menu diviso in due sezioni, **Sicurezza** e **Comportamenti**, con sette livelli illustrati.
+
+## I livelli
+
+| Sezione | Livello | Ambiente | Temi |
+|---|---|---|---|
+| Sicurezza | Il camion delle 8 | Magazzino | DPI, area delimitata, carrello elevatore, movimentazione carichi |
+| Sicurezza | Il tetto del capannone | Cantiere | Lavori in quota, parapetti, imbracatura, vento, preposto |
+| Sicurezza | Il report del venerdì | Ufficio | Postazione al videoterminale, pause, riflessi, uscita di emergenza, cavi |
+| Sicurezza | La pressa inceppata | Officina | Manutenzione, blocco dell'energia con lucchetto, DPI, protezioni, sensori |
+| Sicurezza | Il travaso del solvente | Laboratorio | Scheda di sicurezza, DPI, cappa, etichette, niente cibo e bevande |
+| Comportamenti | Il progetto in ritardo | Team | Gestione dei conflitti, canale di comunicazione giusto, ascolto, compiti chiari |
+| Comportamenti | Il nuovo ruolo | Team | Parità di genere, interruzioni, battute discriminatorie, criteri di scelta, parità retributiva |
+
+Le fonti normative di ogni livello sono in fondo al suo file JSON, alla voce `fonti`: **vanno fatte rivedere a un RSPP o a un consulente** prima di usare il gioco in azienda. Vedi [ROADMAP.md](ROADMAP.md).
 
 ## Come si gioca
 
@@ -18,6 +32,14 @@ Trascina le carte nelle vignette, oppure toccale. Ogni vignetta si disegna in ba
 
 **Il finale.** Quando completi una storia si apre una finestra: festa illustrata se la storia è sicura, altrimenti cosa è successo e "Cosa possiamo imparare". Chiusa la finestra, il pulsante "Rileggi il finale" la riapre.
 
+## Come aggiungere, togliere o riordinare i livelli
+
+L'elenco dei livelli del menu sta in `public/scenari/indice.json`: titolo del gioco, sezioni (con titolo e descrizione) e, per ogni sezione, gli `id` dei livelli nell'ordine in cui compaiono. Ogni `id` corrisponde a un file `public/scenari/<id>.json`. Per aggiungere un livello: crea il suo file JSON e scrivi il suo `id` nella sezione giusta.
+
+## La galleria delle scene
+
+In fondo a ogni livello c'è il link **Galleria delle scene** (indirizzo `#/galleria/<id>`). Mostra tutte le vignette possibili del livello e tutte le carte, ognuna con il nome di file suggerito per un'illustrazione. Serve per controllare un livello dopo averlo modificato ed è anche **l'elenco delle immagini da commissionare** a un illustratore.
+
 ## Come modificare un livello (senza programmare)
 
 I livelli sono file di testo nella cartella `public/scenari/`. Su GitHub apri il file, clicca la matita ✏️, cambia i testi tra virgolette e salva con **Commit changes**. Dopo un paio di minuti il sito si aggiorna da solo.
@@ -26,9 +48,10 @@ Le parti principali di un livello:
 
 - **titolo**, **obiettivo**: cosa vede il giocatore in alto.
 - **statoIniziale**: gli "interruttori" della situazione all'inizio (es. `"dpi": false` = nessuno indossa i DPI).
-- **personaggi**: l'aspetto di ogni personaggio (pelle, capelli, colori dei vestiti). Si possono cambiare liberamente.
+- **ambientazione**: lo sfondo delle vignette (`magazzino`, `cantiere`, `ufficio`, `officina`, `laboratorio`, `riunione`).
+- **personaggi**: l'aspetto di ogni personaggio. `pelle`, `capelli` (`corti`, `ricci`, `coda`, `lunghi`, `rasati`), `coloreCapelli`, `maglia`, `pantaloni`; facoltativi `barba`, `baffi`, `velo`. Per i DPI: `dpiTipo` (`cantiere` = casco e gilet, `laboratorio` = camice, occhiali e guanti, `officina` = occhiali e guanti) e `dpiSempre` (li indossa sempre) oppure `dpiFlag` (li indossa quando quell'interruttore è acceso).
 - **carte**: ogni carta ha un `titolo` (il nome completo, letto dai lettori di schermo), un'`etichetta` (la parolina sotto la carta), un `aspetto` (badge con ritratto o tessera con icona), un `testo` (cosa succede di solito), degli `effetti` (quali interruttori accende o spegne) e delle `reazioni` ("**se** la situazione è questa, **allora** succede quest'altro"). Vale la prima reazione vera.
-- **scena**: in ogni carta e in ogni reazione dice cosa disegnare nella vignetta, cioè quali pezzi del kit usare e dove (persona, carrello, camion, pallet, transenna, cartello, fumetto con simbolo…).
+- **scena**: in ogni carta e in ogni reazione dice cosa disegnare nella vignetta, cioè quali pezzi del kit usare e dove. Pezzi disponibili: persona, fumetto, segni, botta, scatola, pallet · carrello, camion, transenna, cartello · tetto, parapetto, ancoraggio, fune, vento, ambulanza · postazione, finestra, cavi, uscita · macchina, sezionatore · bancone, flacone, cappa, caffe · tavolo, documento, portatile. Un pezzo con `"se"` compare solo se quella condizione è vera (per esempio, il parapetto solo se è stato montato).
 - **regoleEsito**: ogni finale ha un `id` (nome breve e unico, serve a ricordare i finali scoperti), un `obiettivo` (la frase breve scritta sotto il titolo, es. "…ma Luca lavora senza DPI") e decide il finale guardando gli interruttori alla fine. Vale la prima regola vera, quindi l'ultima con `"se": {}` è il finale "di riserva".
 - **fonti**: le norme citate, da far verificare a un RSPP.
 
@@ -65,19 +88,26 @@ npm run build    # controlla i tipi e crea la versione finale in dist/
 
 ```
 src/
-  main.ts                 punto di ingresso: carica il livello e monta il tavolo
+  main.ts                 punto di ingresso: sceglie la schermata (menu, livello, galleria) dall'indirizzo
   style.css               stili globali e palette
   engine/tipi.ts          com'è fatto uno scenario
   engine/motore.ts        motore a stati: calcola la storia vignetta per vignetta
   engine/caricaScenario.ts scarica e controlla i file JSON
   engine/progressi.ts     tentativi e finali scoperti (salvati nel browser)
-  disegni/kit.ts          kit di disegno: personaggi, oggetti, fumetti, simboli (SVG)
+  engine/indice.ts        legge l'elenco dei livelli (indice.json)
+  disegni/kit.ts          kit di disegno: personaggi, fumetti, simboli, oggetti del magazzino (SVG)
+  disegni/oggetti.ts      oggetti di cantiere, ufficio, officina, laboratorio, riunione
+  disegni/sfondi.ts       sfondi delle vignette, uno per ambiente
   disegni/scena.ts        compone le scene e le carte; usa le immagini se presenti
   disegni/premi.ts        casella e pallini degli obiettivi, medaglioni, scena della festa
-  ui/tavolo.ts            vignette, mazzo e finale
+  ui/menu.ts              menu dei livelli con anteprime e progressi
+  ui/tavolo.ts            un livello: obiettivi, vignette, mazzo, finale
+  ui/galleria.ts          tutte le scene e le carte di un livello
+  ui/testo.ts             funzioni comuni per i testi
   ui/trascina.ts          trascinamento con mouse, dito e tastiera
 public/
-  scenari/                livelli in JSON
+  scenari/indice.json     elenco dei livelli e sezioni del menu
+  scenari/*.json          un file per livello
   assets/font/            carattere Bitter (licenza libera SIL OFL)
   assets/illustrazioni/   illustrazioni jpg/png/webp (facoltative)
 .github/workflows/deploy.yml   pubblicazione automatica su GitHub Pages

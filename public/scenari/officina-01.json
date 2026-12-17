@@ -1,0 +1,350 @@
+{
+  "id": "officina-01",
+  "titolo": "La pressa inceppata",
+  "obiettivo": "Sblocca la pressa e falla ripartire senza che nessuno si faccia male",
+  "ambientazione": "officina",
+  "vignette": 5,
+  "statoIniziale": {
+    "bloccata": false,
+    "dpi": false,
+    "riparata": false,
+    "protezione": true,
+    "bypass": false,
+    "ripartita": false
+  },
+  "personaggi": {
+    "ahmed": {
+      "pelle": "#b07a52",
+      "capelli": "rasati",
+      "coloreCapelli": "#2a1f1f",
+      "maglia": "#5f7f9a",
+      "pantaloni": "#44505e",
+      "barba": true,
+      "dpiTipo": "officina",
+      "dpiFlag": "dpi"
+    },
+    "rita": {
+      "pelle": "#e8b896",
+      "capelli": "coda",
+      "coloreCapelli": "#3b2a2a",
+      "maglia": "#5f7f9a",
+      "pantaloni": "#44505e",
+      "dpiTipo": "officina",
+      "dpiSempre": true
+    },
+    "franco": {
+      "pelle": "#e5b38d",
+      "capelli": "corti",
+      "coloreCapelli": "#8a7a6a",
+      "maglia": "#8a8f96",
+      "pantaloni": "#4e4a52"
+    }
+  },
+  "carte": [
+    {
+      "id": "blocca",
+      "tipo": "azione",
+      "titolo": "Ahmed spegne la pressa, isola l'energia e mette lucchetto e cartellino",
+      "etichetta": "blocco",
+      "aspetto": { "forma": "tessera", "icona": "sezionatore" },
+      "testo": "Ahmed spegne la pressa, apre il sezionatore e lo blocca con il suo lucchetto e un cartellino: «Manutenzione in corso, non avviare».",
+      "esito": "ok",
+      "effetti": { "bloccata": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "macchina", "x": 206, "protezione": true },
+          { "pezzo": "sezionatore", "x": 56, "y": 200, "bloccato": true },
+          { "pezzo": "persona", "chi": "ahmed", "x": 120, "posa": "indica", "verso": "sx", "espressione": "contento" },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 160, "y": 112 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "riparata": true },
+          "testo": "Ahmed mette il lucchetto… a riparazione già fatta.",
+          "esito": "neutro",
+          "lezione": "Il blocco dell'energia si fa prima di mettere le mani nella macchina, non dopo.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "macchina", "x": 206, "protezione": true, "se": { "protezione": true } },
+              { "pezzo": "macchina", "x": 206, "protezione": false, "se": { "protezione": false } },
+              { "pezzo": "sezionatore", "x": 56, "y": 200, "bloccato": true },
+              { "pezzo": "persona", "chi": "ahmed", "x": 120, "verso": "sx", "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 160, "y": 112 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dpi",
+      "tipo": "azione",
+      "titolo": "Ahmed indossa occhiali e guanti",
+      "etichetta": "DPI",
+      "aspetto": { "forma": "tessera", "icona": "occhiali" },
+      "testo": "Ahmed indossa gli occhiali di protezione e i guanti da lavoro.",
+      "esito": "ok",
+      "effetti": { "dpi": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "persona", "chi": "ahmed", "x": 130, "posa": "su", "espressione": "felice" },
+          { "pezzo": "segni", "simbolo": "gioia", "x": 130, "y": 180 },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 214, "y": 128 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "riparata": true },
+          "testo": "Ahmed mette occhiali e guanti… a lavoro finito.",
+          "esito": "neutro",
+          "effetti": { "dpi": false },
+          "lezione": "I DPI si indossano prima di iniziare l'intervento.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "persona", "chi": "ahmed", "x": 130, "dpi": true, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 208, "y": 136 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ripara",
+      "tipo": "azione",
+      "titolo": "Ahmed toglie il carter e libera il pezzo incastrato",
+      "etichetta": "riparazione",
+      "aspetto": { "forma": "tessera", "icona": "chiave" },
+      "testo": "Con la pressa ferma e bloccata, Ahmed toglie il carter di protezione e libera il pezzo incastrato.",
+      "esito": "ok",
+      "effetti": { "riparata": true, "protezione": false },
+      "scena": {
+        "elementi": [
+          { "pezzo": "macchina", "x": 206, "protezione": false },
+          { "pezzo": "sezionatore", "x": 50, "y": 200, "bloccato": true },
+          { "pezzo": "persona", "chi": "ahmed", "x": 128, "posa": "indica", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 128, "y": 112 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "riparata": true },
+          "testo": "La pressa è già sbloccata.",
+          "esito": "neutro",
+          "effetti": { "protezione": true },
+          "scena": {
+            "elementi": [
+              { "pezzo": "macchina", "x": 206, "protezione": true },
+              { "pezzo": "persona", "chi": "ahmed", "x": 110, "espressione": "contento" },
+              { "pezzo": "fumetto", "simbolo": "zzz", "x": 176, "y": 128 }
+            ]
+          }
+        },
+        {
+          "se": { "bloccata": false },
+          "testo": "La pressa è ancora alimentata: mentre Ahmed ci mette le mani, si muove all'improvviso… ahi!",
+          "esito": "infortunio",
+          "lezione": "Prima di intervenire su una macchina: spegnerla, isolare l'energia e bloccarla con lucchetto e cartellino. La manutenzione si fa a macchina ferma (D.Lgs. 81/2008, art. 71 e Allegato VI).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "macchina", "x": 206, "protezione": false, "accesa": true },
+              { "pezzo": "sezionatore", "x": 50, "y": 200 },
+              { "pezzo": "persona", "chi": "ahmed", "x": 120, "rotazione": -10, "espressione": "sorpreso" },
+              { "pezzo": "botta", "x": 176, "y": 198 },
+              { "pezzo": "fumetto", "simbolo": "ahi", "x": 92, "y": 112 }
+            ]
+          }
+        },
+        {
+          "se": { "dpi": false },
+          "testo": "Mentre Ahmed fa leva sul pezzo, una scheggia schizza via: per fortuna non lo colpisce agli occhi.",
+          "esito": "quasi",
+          "lezione": "Occhiali e guanti proteggono da schegge, tagli e urti durante la manutenzione: si indossano prima di cominciare.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "macchina", "x": 206, "protezione": false },
+              { "pezzo": "sezionatore", "x": 50, "y": 200, "bloccato": true },
+              { "pezzo": "persona", "chi": "ahmed", "x": 124, "espressione": "sorpreso" },
+              { "pezzo": "segni", "simbolo": "schegge", "x": 168, "y": 170 },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 120, "y": 112 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "rimetti",
+      "tipo": "azione",
+      "titolo": "Ahmed rimonta il carter e toglie il suo lucchetto",
+      "etichetta": "carter",
+      "aspetto": { "forma": "tessera", "icona": "macchina" },
+      "testo": "Ahmed rimonta il carter di protezione, toglie il suo lucchetto e avvisa che la pressa può ripartire.",
+      "esito": "ok",
+      "effetti": { "protezione": true, "bloccata": false },
+      "scena": {
+        "elementi": [
+          { "pezzo": "macchina", "x": 206, "protezione": true },
+          { "pezzo": "sezionatore", "x": 50, "y": 200 },
+          { "pezzo": "persona", "chi": "ahmed", "x": 122, "posa": "su", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 106, "y": 112 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "riparata": false },
+          "testo": "Ahmed toglie il lucchetto… ma la pressa è ancora inceppata!",
+          "esito": "neutro",
+          "lezione": "Il lucchetto si toglie solo quando l'intervento è finito e le protezioni sono al loro posto.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "macchina", "x": 206, "protezione": true },
+              { "pezzo": "sezionatore", "x": 50, "y": 200 },
+              { "pezzo": "persona", "chi": "ahmed", "x": 122, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 106, "y": 112 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "riavvia",
+      "tipo": "personaggio",
+      "titolo": "Rita riavvia la pressa",
+      "etichetta": "Rita",
+      "aspetto": { "forma": "badge", "chi": "rita" },
+      "testo": "Rita, l'operatrice, riavvia la pressa: riparte con tutte le protezioni al loro posto.",
+      "esito": "ok",
+      "effetti": { "ripartita": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "macchina", "x": 206, "protezione": true, "accesa": true },
+          { "pezzo": "persona", "chi": "rita", "x": 100, "posa": "indica", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "cuore", "x": 96, "y": 132 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "bloccata": true },
+          "testo": "Rita prova ad avviare la pressa, ma non parte: il lucchetto di Ahmed è ancora inserito.",
+          "esito": "neutro",
+          "effetti": { "ripartita": false },
+          "scena": {
+            "elementi": [
+              { "pezzo": "macchina", "x": 206, "protezione": true, "se": { "protezione": true } },
+              { "pezzo": "macchina", "x": 206, "protezione": false, "se": { "protezione": false } },
+              { "pezzo": "sezionatore", "x": 50, "y": 200, "bloccato": true },
+              { "pezzo": "persona", "chi": "rita", "x": 124, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 124, "y": 132 }
+            ]
+          }
+        },
+        {
+          "se": { "riparata": false },
+          "testo": "Rita avvia la pressa, ma è ancora inceppata.",
+          "esito": "neutro",
+          "effetti": { "ripartita": false },
+          "scena": {
+            "elementi": [
+              { "pezzo": "macchina", "x": 206, "protezione": true },
+              { "pezzo": "persona", "chi": "rita", "x": 100, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 100, "y": 132 }
+            ]
+          }
+        },
+        {
+          "se": { "bypass": true },
+          "testo": "Con il sensore escluso, la pressa parte anche con il carter aperto: Rita ritira la mano appena in tempo!",
+          "esito": "quasi",
+          "lezione": "È vietato rimuovere o modificare i dispositivi di sicurezza senza autorizzazione: esistono proprio per fermare la macchina quando serve (D.Lgs. 81/2008, art. 20).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "macchina", "x": 206, "protezione": false, "accesa": true },
+              { "pezzo": "persona", "chi": "rita", "x": 112, "espressione": "sorpreso" },
+              { "pezzo": "segni", "simbolo": "movimento", "x": 260, "y": 150 },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 104, "y": 132 }
+            ]
+          }
+        },
+        {
+          "se": { "protezione": false },
+          "testo": "La pressa riparte senza carter di protezione: Rita si spaventa e la ferma subito.",
+          "esito": "quasi",
+          "lezione": "Prima di riavviare, tutte le protezioni devono essere rimontate e funzionanti.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "macchina", "x": 206, "protezione": false, "accesa": true },
+              { "pezzo": "persona", "chi": "rita", "x": 112, "espressione": "sorpreso" },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 104, "y": 132 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "bypass",
+      "tipo": "scena",
+      "titolo": "Per fare prima, Franco disattiva il sensore del carter",
+      "etichetta": "sensore",
+      "aspetto": { "forma": "tessera", "icona": "sensore" },
+      "testo": "«Così facciamo prima»: Franco disattiva il sensore che ferma la pressa quando il carter è aperto.",
+      "esito": "neutro",
+      "effetti": { "bypass": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "macchina", "x": 206, "protezione": true, "se": { "protezione": true } },
+          { "pezzo": "macchina", "x": 206, "protezione": false, "se": { "protezione": false } },
+          { "pezzo": "persona", "chi": "franco", "x": 104, "posa": "indica", "espressione": "contento" },
+          { "pezzo": "fumetto", "simbolo": "orologio", "x": 96, "y": 132 }
+        ]
+      }
+    }
+  ],
+  "regoleEsito": [
+    {
+      "id": "infortunio",
+      "obiettivo": "…ma qualcuno si fa male",
+      "se": { "infortunio": true },
+      "esito": "infortunio",
+      "titolo": "Qualcuno si è fatto male",
+      "feedback": "Mettere le mani in una macchina non isolata è uno degli errori più pericolosi in officina. Guarda le vignette con il timbro rosso."
+    },
+    {
+      "id": "manomissione",
+      "obiettivo": "…ma un dispositivo di sicurezza viene escluso",
+      "se": { "bypass": true },
+      "esito": "quasi",
+      "titolo": "Sicurezza disattivata",
+      "feedback": "Escludere un sensore per guadagnare qualche minuto lascia la macchina senza difese: un incidente prima o poi è quasi sicuro."
+    },
+    {
+      "id": "quasi",
+      "obiettivo": "…ma per poco non succede un incidente",
+      "se": { "quasi": true },
+      "esito": "quasi",
+      "titolo": "Quasi-incidente!",
+      "feedback": "Nessuno si è fatto male, ma per poco. I quasi-incidenti in officina vanno segnalati: aiutano a capire cosa migliorare."
+    },
+    {
+      "id": "incompleta",
+      "obiettivo": "…ma la pressa resta ferma",
+      "se": { "ripartita": false },
+      "esito": "incompleta",
+      "titolo": "La pressa è ancora ferma",
+      "feedback": "Nessun rischio… ma la produzione non è ripartita! Una storia sicura deve anche raggiungere l'obiettivo."
+    },
+    {
+      "id": "sicura",
+      "obiettivo": "…e la produzione riparte in sicurezza",
+      "se": {},
+      "esito": "sicura",
+      "titolo": "Storia sicura!",
+      "feedback": "Energia isolata e bloccata, DPI addosso, protezioni rimontate prima di riavviare: la pressa riparte e nessuno si fa male."
+    }
+  ],
+  "soluzioneMigliore": ["blocca", "dpi", "ripara", "rimetti", "riavvia"],
+  "fonti": [
+    "D.Lgs. 81/2008, art. 71 e Allegato VI: uso e manutenzione delle attrezzature di lavoro (interventi a macchina ferma)",
+    "D.Lgs. 81/2008, art. 20, comma 2, lett. e): divieto di rimuovere o modificare i dispositivi di sicurezza",
+    "D.Lgs. 81/2008, Titolo III, Capo II: dispositivi di protezione individuale",
+    "Procedura di blocco con lucchetto e cartellino (lockout/tagout): buona prassi da definire nelle procedure aziendali (da verificare con RSPP)"
+  ]
+}

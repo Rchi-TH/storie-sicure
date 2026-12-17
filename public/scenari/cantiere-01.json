@@ -1,0 +1,395 @@
+{
+  "id": "cantiere-01",
+  "titolo": "Il tetto del capannone",
+  "obiettivo": "Ripara il tetto senza che nessuno cada",
+  "ambientazione": "cantiere",
+  "vignette": 4,
+  "statoIniziale": {
+    "parapetti": false,
+    "imbracatura": false,
+    "controllo": false,
+    "vento": false,
+    "distratto": false,
+    "riparato": false
+  },
+  "personaggi": {
+    "marco": {
+      "pelle": "#c68a5e",
+      "capelli": "corti",
+      "coloreCapelli": "#2f2626",
+      "maglia": "#7d9fb8",
+      "pantaloni": "#5f7187",
+      "barba": true,
+      "dpiSempre": true
+    },
+    "giulia": {
+      "pelle": "#f0c7a2",
+      "capelli": "coda",
+      "coloreCapelli": "#8a5a3a",
+      "maglia": "#79b38a",
+      "pantaloni": "#55606e",
+      "dpiSempre": true
+    }
+  },
+  "carte": [
+    {
+      "id": "parapetti",
+      "tipo": "azione",
+      "titolo": "Monta i parapetti sul bordo del tetto",
+      "etichetta": "parapetti",
+      "aspetto": { "forma": "tessera", "icona": "parapetto" },
+      "testo": "Prima di salire a lavorare, la squadra monta i parapetti lungo il bordo del tetto.",
+      "esito": "ok",
+      "effetti": { "parapetti": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+          { "pezzo": "parapetto", "x": 96, "x2": 226, "y": 200 },
+          { "pezzo": "persona", "chi": "marco", "x": 58, "y": 200, "scala": 0.85, "posa": "su", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 140, "y": 96 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "riparato": true },
+          "testo": "I parapetti arrivano… quando il lavoro sul tetto è già finito.",
+          "esito": "neutro",
+          "effetti": { "parapetti": false },
+          "lezione": "Le protezioni contro le cadute si montano prima di salire, non a lavoro finito.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+              { "pezzo": "parapetto", "x": 96, "x2": 226, "y": 200 },
+              { "pezzo": "persona", "chi": "marco", "x": 58, "y": 200, "scala": 0.85, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 112, "y": 98 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "imbracatura",
+      "tipo": "azione",
+      "titolo": "Marco indossa l'imbracatura e si aggancia alla linea vita",
+      "etichetta": "imbracatura",
+      "aspetto": { "forma": "tessera", "icona": "imbracatura" },
+      "testo": "Marco indossa l'imbracatura anticaduta e aggancia il cordino al punto di ancoraggio.",
+      "esito": "ok",
+      "effetti": { "imbracatura": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+          { "pezzo": "ancoraggio", "x": 30, "y": 200 },
+          { "pezzo": "fune", "x": 30, "y": 154, "x2": 132, "y2": 172 },
+          { "pezzo": "persona", "chi": "marco", "x": 132, "y": 200, "scala": 0.85, "imbracatura": true, "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 208, "y": 100 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "riparato": true },
+          "testo": "Marco si aggancia alla linea vita… quando è già sceso dal tetto.",
+          "esito": "neutro",
+          "effetti": { "imbracatura": false },
+          "lezione": "I DPI anticaduta si indossano e si agganciano prima di salire in quota.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "persona", "chi": "marco", "x": 120, "imbracatura": true, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 196, "y": 140 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "giulia",
+      "tipo": "personaggio",
+      "titolo": "Giulia, la preposta, controlla meteo e attrezzature",
+      "etichetta": "Giulia",
+      "aspetto": { "forma": "badge", "chi": "giulia" },
+      "testo": "Giulia, la preposta, controlla le previsioni del vento, le attrezzature e il punto di ancoraggio. Si può salire.",
+      "esito": "ok",
+      "effetti": { "controllo": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "persona", "chi": "giulia", "x": 108, "posa": "indica", "espressione": "contento" },
+          { "pezzo": "documento", "x": 188, "y": 214 },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 196, "y": 132 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "vento": true },
+          "testo": "Giulia vede che il vento è troppo forte e sospende i lavori sul tetto finché non si calma.",
+          "esito": "ok",
+          "effetti": { "vento": false, "controllo": true },
+          "scena": {
+            "elementi": [
+              { "pezzo": "vento", "x": 236, "y": 70 },
+              { "pezzo": "persona", "chi": "giulia", "x": 150, "posa": "su", "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 74, "y": 130 }
+            ]
+          }
+        },
+        {
+          "se": { "riparato": true },
+          "testo": "Giulia arriva per i controlli… a lavoro già finito.",
+          "esito": "neutro",
+          "effetti": { "controllo": false },
+          "lezione": "Meteo, attrezzature e ancoraggi si controllano prima di salire: è compito del preposto vigilare (D.Lgs. 81/2008, art. 19).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tetto", "x": 200, "x2": 300, "y": 150 },
+              { "pezzo": "persona", "chi": "giulia", "x": 100, "espressione": "preoccupato" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 164, "y": 130 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "vento",
+      "tipo": "scena",
+      "titolo": "Si alza un vento forte",
+      "etichetta": "vento",
+      "aspetto": { "forma": "tessera", "icona": "vento" },
+      "testo": "All'improvviso si alza un vento forte, con raffiche sempre più intense.",
+      "esito": "neutro",
+      "effetti": { "vento": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+          { "pezzo": "parapetto", "x": 96, "x2": 226, "y": 200, "se": { "parapetti": true } },
+          { "pezzo": "vento", "x": 180, "y": 84 },
+          { "pezzo": "persona", "chi": "marco", "x": 70, "y": 200, "scala": 0.85, "espressione": "sorpreso", "se": { "imbracatura": false } },
+          { "pezzo": "persona", "chi": "marco", "x": 70, "y": 200, "scala": 0.85, "espressione": "sorpreso", "imbracatura": true, "se": { "imbracatura": true } }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "riparato": true },
+          "testo": "Il vento arriva quando il tetto è già riparato e tutti sono scesi. Nessun problema!",
+          "esito": "ok",
+          "effetti": { "vento": false },
+          "scena": {
+            "elementi": [
+              { "pezzo": "vento", "x": 200, "y": 80 },
+              { "pezzo": "persona", "chi": "marco", "x": 110, "espressione": "felice" },
+              { "pezzo": "fumetto", "simbolo": "spunta", "x": 186, "y": 150 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "lavoro",
+      "tipo": "azione",
+      "titolo": "Marco ripara il tetto",
+      "etichetta": "riparazione",
+      "aspetto": { "forma": "tessera", "icona": "tetto" },
+      "testo": "Marco sale sul tetto protetto e sostituisce le lastre rotte. Lavoro fatto!",
+      "esito": "ok",
+      "effetti": { "riparato": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+          { "pezzo": "parapetto", "x": 96, "x2": 226, "y": 200 },
+          { "pezzo": "ancoraggio", "x": 30, "y": 200, "se": { "imbracatura": true } },
+          { "pezzo": "fune", "x": 30, "y": 154, "x2": 120, "y2": 172, "se": { "imbracatura": true } },
+          { "pezzo": "persona", "chi": "marco", "x": 120, "y": 200, "scala": 0.85, "posa": "su", "espressione": "felice", "se": { "imbracatura": false } },
+          { "pezzo": "persona", "chi": "marco", "x": 120, "y": 200, "scala": 0.85, "posa": "su", "espressione": "felice", "imbracatura": true, "se": { "imbracatura": true } },
+          { "pezzo": "fumetto", "simbolo": "cuore", "x": 200, "y": 96 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "riparato": true },
+          "testo": "Il tetto è già riparato: non c'è altro da fare.",
+          "esito": "neutro",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+              { "pezzo": "persona", "chi": "marco", "x": 100, "y": 200, "scala": 0.85, "espressione": "contento" },
+              { "pezzo": "fumetto", "simbolo": "zzz", "x": 168, "y": 100 }
+            ]
+          }
+        },
+        {
+          "se": { "vento": true, "imbracatura": true },
+          "testo": "Una raffica sbilancia Marco verso il bordo: il cordino della linea vita lo trattiene. Che paura!",
+          "esito": "quasi",
+          "lezione": "Con vento forte i lavori in quota si sospendono: il preposto deve fermarli prima che sia tardi.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+              { "pezzo": "parapetto", "x": 96, "x2": 226, "y": 200, "se": { "parapetti": true } },
+              { "pezzo": "vento", "x": 110, "y": 84 },
+              { "pezzo": "ancoraggio", "x": 30, "y": 200 },
+              { "pezzo": "fune", "x": 30, "y": 154, "x2": 176, "y2": 178, "tesa": true },
+              { "pezzo": "persona", "chi": "marco", "x": 184, "y": 204, "scala": 0.85, "rotazione": 22, "espressione": "sorpreso", "imbracatura": true },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 236, "y": 104 }
+            ]
+          }
+        },
+        {
+          "se": { "vento": true, "parapetti": true },
+          "testo": "Una raffica sbilancia Marco: si aggrappa al parapetto appena in tempo. Che paura!",
+          "esito": "quasi",
+          "lezione": "Con vento forte i lavori in quota si sospendono: il preposto deve fermarli prima che sia tardi.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+              { "pezzo": "vento", "x": 90, "y": 84 },
+              { "pezzo": "persona", "chi": "marco", "x": 178, "y": 202, "scala": 0.85, "rotazione": 14, "espressione": "sorpreso" },
+              { "pezzo": "parapetto", "x": 96, "x2": 226, "y": 200 },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 236, "y": 100 }
+            ]
+          }
+        },
+        {
+          "se": { "vento": true },
+          "testo": "Una raffica fa perdere l'equilibrio a Marco, che cade dal tetto… ahi! Arriva l'ambulanza.",
+          "esito": "infortunio",
+          "lezione": "Con vento forte i lavori in quota si sospendono. E sopra i 2 metri servono sempre protezioni contro le cadute (D.Lgs. 81/2008, artt. 107 e 111).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tetto", "x": 0, "x2": 200, "y": 200 },
+              { "pezzo": "vento", "x": 110, "y": 90 },
+              { "pezzo": "persona", "chi": "marco", "x": 232, "y": 236, "scala": 0.8, "rotazione": 40, "espressione": "sorpreso" },
+              { "pezzo": "botta", "x": 262, "y": 262 },
+              { "pezzo": "ambulanza", "x": 96, "y": 326, "scala": 0.72 },
+              { "pezzo": "fumetto", "simbolo": "ahi", "x": 160, "y": 168 }
+            ]
+          }
+        },
+        {
+          "se": { "parapetti": false, "imbracatura": false },
+          "testo": "Senza parapetti né imbracatura, Marco mette un piede in fallo vicino al bordo e cade… ahi! Arriva l'ambulanza.",
+          "esito": "infortunio",
+          "lezione": "Sopra i 2 metri di altezza servono protezioni contro le cadute: prima quelle collettive come i parapetti, poi i DPI anticaduta (D.Lgs. 81/2008, artt. 107, 111 e 115).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tetto", "x": 0, "x2": 200, "y": 200 },
+              { "pezzo": "persona", "chi": "marco", "x": 232, "y": 236, "scala": 0.8, "rotazione": 40, "espressione": "sorpreso" },
+              { "pezzo": "botta", "x": 262, "y": 262 },
+              { "pezzo": "ambulanza", "x": 96, "y": 326, "scala": 0.72 },
+              { "pezzo": "fumetto", "simbolo": "ahi", "x": 160, "y": 168 }
+            ]
+          }
+        },
+        {
+          "se": { "parapetti": false },
+          "testo": "Marco scivola verso il bordo senza parapetti: per fortuna l'imbracatura lo trattiene. Che spavento!",
+          "esito": "quasi",
+          "lezione": "Le protezioni collettive, come i parapetti, vengono prima di quelle individuali: l'imbracatura è l'ultima difesa (D.Lgs. 81/2008, art. 111).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tetto", "x": 0, "x2": 210, "y": 200 },
+              { "pezzo": "ancoraggio", "x": 30, "y": 200 },
+              { "pezzo": "fune", "x": 30, "y": 154, "x2": 206, "y2": 186, "tesa": true },
+              { "pezzo": "persona", "chi": "marco", "x": 214, "y": 214, "scala": 0.85, "rotazione": 30, "espressione": "sorpreso", "imbracatura": true },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 120, "y": 120 }
+            ]
+          }
+        },
+        {
+          "se": { "distratto": true },
+          "testo": "Marco cammina sul tetto guardando il telefono, inciampa su un attrezzo e finisce contro il parapetto. Per poco!",
+          "esito": "quasi",
+          "lezione": "In quota niente distrazioni: il telefono si usa con i piedi a terra.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+              { "pezzo": "persona", "chi": "marco", "x": 176, "y": 202, "scala": 0.85, "rotazione": 14, "espressione": "sorpreso", "se": { "imbracatura": false } },
+              { "pezzo": "persona", "chi": "marco", "x": 176, "y": 202, "scala": 0.85, "rotazione": 14, "espressione": "sorpreso", "imbracatura": true, "se": { "imbracatura": true } },
+              { "pezzo": "parapetto", "x": 96, "x2": 226, "y": 200 },
+              { "pezzo": "fumetto", "simbolo": "telefono", "x": 90, "y": 110 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "telefono",
+      "tipo": "scena",
+      "titolo": "Marco risponde al telefono sul tetto",
+      "etichetta": "telefono",
+      "aspetto": { "forma": "tessera", "icona": "telefono" },
+      "testo": "Squilla il telefono: Marco risponde mentre è sul tetto, con gli occhi sullo schermo.",
+      "esito": "neutro",
+      "effetti": { "distratto": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "tetto", "x": 0, "x2": 232, "y": 200 },
+          { "pezzo": "parapetto", "x": 96, "x2": 226, "y": 200, "se": { "parapetti": true } },
+          { "pezzo": "persona", "chi": "marco", "x": 80, "y": 200, "scala": 0.85, "espressione": "contento" },
+          { "pezzo": "fumetto", "simbolo": "telefono", "x": 150, "y": 100 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "riparato": true },
+          "testo": "Marco richiama a lavoro finito, con i piedi ben piantati a terra.",
+          "esito": "ok",
+          "effetti": { "distratto": false },
+          "scena": {
+            "elementi": [
+              { "pezzo": "persona", "chi": "marco", "x": 120, "espressione": "felice" },
+              { "pezzo": "fumetto", "simbolo": "telefono", "x": 196, "y": 140 }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "regoleEsito": [
+    {
+      "id": "infortunio",
+      "obiettivo": "…ma qualcuno cade",
+      "se": { "infortunio": true },
+      "esito": "infortunio",
+      "titolo": "Una caduta dall'alto",
+      "feedback": "Marco è caduto dal tetto. Le cadute dall'alto sono tra gli infortuni più gravi: guarda le vignette con il timbro rosso, c'era un passaggio che lo avrebbe evitato."
+    },
+    {
+      "id": "quasi",
+      "obiettivo": "…ma per poco non succede un incidente",
+      "se": { "quasi": true },
+      "esito": "quasi",
+      "titolo": "Quasi-incidente!",
+      "feedback": "Nessuno si è fatto male, ma per poco. In quota un quasi-incidente va sempre segnalato: la prossima volta potrebbe non andare così bene."
+    },
+    {
+      "id": "incompleta",
+      "obiettivo": "…ma il tetto resta rotto",
+      "se": { "riparato": false },
+      "esito": "incompleta",
+      "titolo": "Il tetto è ancora rotto",
+      "feedback": "Nessun rischio… ma il lavoro non è stato fatto! Una storia sicura deve anche raggiungere l'obiettivo."
+    },
+    {
+      "id": "senza-controllo",
+      "obiettivo": "…ma nessuno controlla prima di salire",
+      "se": { "controllo": false },
+      "esito": "quasi",
+      "titolo": "Andata bene… per fortuna",
+      "feedback": "Il tetto è riparato, ma nessuno ha controllato meteo, attrezzature e ancoraggi prima di salire. È andata bene solo per caso."
+    },
+    {
+      "id": "sicura",
+      "obiettivo": "…e tutti tornano a terra sani e salvi",
+      "se": {},
+      "esito": "sicura",
+      "titolo": "Storia sicura!",
+      "feedback": "Controlli fatti, parapetti montati e niente distrazioni: il tetto è riparato e Marco torna a terra sano e salvo."
+    }
+  ],
+  "soluzioneMigliore": ["giulia", "parapetti", "imbracatura", "lavoro"],
+  "fonti": [
+    "D.Lgs. 81/2008, art. 107: definizione di lavoro in quota (oltre 2 m da un piano stabile)",
+    "D.Lgs. 81/2008, art. 111: priorità delle protezioni collettive rispetto a quelle individuali",
+    "D.Lgs. 81/2008, art. 115: sistemi di protezione contro le cadute dall'alto",
+    "D.Lgs. 81/2008, art. 19: obblighi del preposto (vigilanza e interruzione delle attività non sicure)",
+    "Sospensione dei lavori in quota con vento forte: buona prassi da prevedere nel piano operativo di sicurezza (da verificare con RSPP/coordinatore)"
+  ]
+}

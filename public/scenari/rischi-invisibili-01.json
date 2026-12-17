@@ -1,0 +1,295 @@
+{
+  "id": "rischi-invisibili-01",
+  "titolo": "Il nuovo ruolo",
+  "obiettivo": "Assegna il nuovo ruolo di responsabile in modo giusto e rispettoso",
+  "ambientazione": "riunione",
+  "vignette": 4,
+  "statoIniziale": {
+    "interrotta": false,
+    "turno": false,
+    "criteri": false,
+    "deciso": false,
+    "pari": false
+  },
+  "personaggi": {
+    "marta": {
+      "pelle": "#c98f68",
+      "capelli": "lunghi",
+      "coloreCapelli": "#2f2020",
+      "maglia": "#c98fb0",
+      "pantaloni": "#4e4a6a"
+    },
+    "giorgio": {
+      "pelle": "#e5b38d",
+      "capelli": "corti",
+      "coloreCapelli": "#cfc6c0",
+      "maglia": "#8aa0b8",
+      "pantaloni": "#4e4a52"
+    },
+    "franco": {
+      "pelle": "#f0c7a2",
+      "capelli": "corti",
+      "coloreCapelli": "#5a4636",
+      "maglia": "#b8a07a",
+      "pantaloni": "#5c5470",
+      "baffi": true
+    }
+  },
+  "carte": [
+    {
+      "id": "interrompe",
+      "tipo": "scena",
+      "titolo": "Ogni volta che Marta prende la parola, qualcuno la interrompe",
+      "etichetta": "interruzioni",
+      "aspetto": { "forma": "tessera", "icona": "parla" },
+      "testo": "Marta prova a presentare il suo progetto, ma Franco la interrompe di continuo e parla sopra di lei. Alla fine Marta rinuncia.",
+      "esito": "quasi",
+      "effetti": { "interrotta": true },
+      "lezione": "Interrompere sempre la stessa persona la rende invisibile, anche senza volerlo. Chi guida una riunione deve garantire la parola a tutte e tutti.",
+      "scena": {
+        "elementi": [
+          { "pezzo": "tavolo", "x": 30, "x2": 270 },
+          { "pezzo": "persona", "chi": "marta", "x": 66, "espressione": "triste" },
+          { "pezzo": "persona", "chi": "franco", "x": 234, "verso": "sx", "posa": "indica", "espressione": "contento" },
+          { "pezzo": "fumetto", "simbolo": "parla", "x": 196, "y": 134 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "turno": true },
+          "testo": "Franco prova a interromperla, ma Giorgio riporta subito la parola a Marta: «Scusa Franco, Marta stava dicendo…».",
+          "esito": "ok",
+          "effetti": { "interrotta": false },
+          "scena": {
+            "elementi": [
+              { "pezzo": "tavolo", "x": 30, "x2": 270 },
+              { "pezzo": "persona", "chi": "marta", "x": 56, "scala": 0.85, "posa": "indica", "espressione": "felice" },
+              { "pezzo": "persona", "chi": "franco", "x": 244, "scala": 0.85, "verso": "sx", "espressione": "sorpreso" },
+              { "pezzo": "persona", "chi": "giorgio", "x": 150, "scala": 0.92, "posa": "su", "espressione": "contento" },
+              { "pezzo": "fumetto", "simbolo": "parla", "x": 70, "y": 150 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "turno",
+      "tipo": "personaggio",
+      "titolo": "Giorgio dà la parola a turno a tutte e tutti",
+      "etichetta": "Giorgio",
+      "aspetto": { "forma": "badge", "chi": "giorgio" },
+      "testo": "Giorgio, che guida la riunione, dà la parola a turno a ogni persona e si assicura che nessuno venga interrotto.",
+      "esito": "ok",
+      "effetti": { "turno": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "tavolo", "x": 30, "x2": 270 },
+          { "pezzo": "persona", "chi": "marta", "x": 56, "scala": 0.85, "espressione": "contento" },
+          { "pezzo": "persona", "chi": "franco", "x": 244, "scala": 0.85, "verso": "sx", "espressione": "contento" },
+          { "pezzo": "persona", "chi": "giorgio", "x": 150, "scala": 0.92, "posa": "su", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "parla", "x": 150, "y": 140 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "interrotta": true },
+          "testo": "Giorgio si accorge che Marta è stata interrotta e le restituisce la parola: «Marta, vuoi finire di presentare il tuo progetto?».",
+          "esito": "ok",
+          "effetti": { "interrotta": false },
+          "scena": {
+            "elementi": [
+              { "pezzo": "tavolo", "x": 30, "x2": 270 },
+              { "pezzo": "persona", "chi": "marta", "x": 56, "scala": 0.85, "posa": "indica", "espressione": "felice" },
+              { "pezzo": "persona", "chi": "franco", "x": 244, "scala": 0.85, "verso": "sx", "espressione": "contento" },
+              { "pezzo": "persona", "chi": "giorgio", "x": 150, "scala": 0.92, "posa": "indica", "verso": "sx", "espressione": "contento" },
+              { "pezzo": "fumetto", "simbolo": "parla", "x": 70, "y": 150 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "criteri",
+      "tipo": "azione",
+      "titolo": "Si scelgono criteri chiari e uguali per tutti",
+      "etichetta": "criteri",
+      "aspetto": { "forma": "tessera", "icona": "bilancia" },
+      "testo": "Prima di decidere, si mettono per iscritto i criteri di scelta, uguali per chiunque: competenze, risultati, esperienza.",
+      "esito": "ok",
+      "effetti": { "criteri": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "tavolo", "x": 30, "x2": 270 },
+          { "pezzo": "documento", "x": 150, "y": 190 },
+          { "pezzo": "persona", "chi": "giorgio", "x": 58, "posa": "indica", "espressione": "contento" },
+          { "pezzo": "persona", "chi": "marta", "x": 242, "verso": "sx", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "bilancia", "x": 150, "y": 128 }
+        ]
+      }
+    },
+    {
+      "id": "battuta",
+      "tipo": "scena",
+      "titolo": "Franco scherza: «Marta? Tra poco vorrà fare figli…»",
+      "etichetta": "battuta",
+      "aspetto": { "forma": "tessera", "icona": "tempesta" },
+      "testo": "Franco scherza: «Marta? Tra poco vorrà fare figli…». Nessuno dice niente. Marta si sente umiliata e smette di parlare.",
+      "esito": "infortunio",
+      "lezione": "Battute e domande su gravidanza, figli o vita privata sono discriminatorie: non c'entrano nulla con le competenze (D.Lgs. 198/2006, Codice delle pari opportunità).",
+      "scena": {
+        "elementi": [
+          { "pezzo": "tavolo", "x": 30, "x2": 270 },
+          { "pezzo": "persona", "chi": "marta", "x": 66, "espressione": "triste" },
+          { "pezzo": "persona", "chi": "franco", "x": 234, "verso": "sx", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "tempesta", "x": 86, "y": 136 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "turno": true },
+          "testo": "Franco fa una battuta sui figli che Marta potrebbe avere. Giorgio interviene subito, con calma: «Così no. Qui parliamo di competenze». La battuta però ha già fatto il suo effetto.",
+          "esito": "quasi",
+          "lezione": "Chi assiste a una battuta discriminatoria può fare la differenza: intervenire subito e con calma fa capire a tutti che quel comportamento non è accettato.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tavolo", "x": 30, "x2": 270 },
+              { "pezzo": "persona", "chi": "marta", "x": 52, "scala": 0.85, "espressione": "triste" },
+              { "pezzo": "persona", "chi": "franco", "x": 248, "scala": 0.85, "verso": "sx", "espressione": "sorpreso" },
+              { "pezzo": "persona", "chi": "giorgio", "x": 150, "scala": 0.92, "posa": "indica", "espressione": "arrabbiato" },
+              { "pezzo": "fumetto", "simbolo": "attenzione", "x": 150, "y": 140 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "decisione",
+      "tipo": "azione",
+      "titolo": "Il nuovo ruolo viene assegnato",
+      "etichetta": "decisione",
+      "aspetto": { "forma": "tessera", "icona": "idea" },
+      "testo": "Con criteri chiari e dopo aver ascoltato tutti, il ruolo va a chi ha le competenze migliori: Marta!",
+      "esito": "ok",
+      "effetti": { "deciso": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "persona", "chi": "giorgio", "x": 48, "scala": 0.85, "espressione": "felice" },
+          { "pezzo": "persona", "chi": "franco", "x": 258, "scala": 0.85, "verso": "sx", "espressione": "contento" },
+          { "pezzo": "persona", "chi": "marta", "x": 142, "posa": "su", "espressione": "felice" },
+          { "pezzo": "segni", "simbolo": "gioia", "x": 150, "y": 176 },
+          { "pezzo": "fumetto", "simbolo": "spunta", "x": 228, "y": 124 }
+        ]
+      },
+      "reazioni": [
+        {
+          "se": { "deciso": true },
+          "testo": "Il ruolo è già stato assegnato.",
+          "esito": "neutro",
+          "scena": {
+            "elementi": [
+              { "pezzo": "tavolo", "x": 30, "x2": 270 },
+              { "pezzo": "persona", "chi": "giorgio", "x": 70, "espressione": "contento" },
+              { "pezzo": "persona", "chi": "marta", "x": 230, "verso": "sx", "espressione": "contento" },
+              { "pezzo": "fumetto", "simbolo": "zzz", "x": 150, "y": 150 }
+            ]
+          }
+        },
+        {
+          "se": { "criteri": false },
+          "testo": "Senza criteri chiari, il ruolo va a Franco «perché è più disponibile». Marta, la più preparata, resta fuori.",
+          "esito": "quasi",
+          "lezione": "Senza criteri chiari vincono le abitudini e gli stereotipi. Le selezioni vanno fatte con criteri oggettivi e neutri rispetto al genere (D.Lgs. 96/2026).",
+          "scena": {
+            "elementi": [
+              { "pezzo": "persona", "chi": "marta", "x": 64, "scala": 0.85, "espressione": "triste" },
+              { "pezzo": "persona", "chi": "franco", "x": 170, "posa": "su", "espressione": "felice" },
+              { "pezzo": "fumetto", "simbolo": "dubbio", "x": 76, "y": 156 }
+            ]
+          }
+        },
+        {
+          "se": { "interrotta": true },
+          "testo": "Marta non è riuscita a presentare il suo progetto: il ruolo va a chi ha parlato di più.",
+          "esito": "quasi",
+          "lezione": "Se qualcuno non riesce a far sentire la sua voce, anche le decisioni prese «con criteri» partono da informazioni incomplete.",
+          "scena": {
+            "elementi": [
+              { "pezzo": "persona", "chi": "marta", "x": 64, "scala": 0.85, "espressione": "triste" },
+              { "pezzo": "persona", "chi": "franco", "x": 170, "posa": "su", "espressione": "felice" },
+              { "pezzo": "fumetto", "simbolo": "parla", "x": 76, "y": 156 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stipendio",
+      "tipo": "azione",
+      "titolo": "Si stabilisce che il ruolo ha la stessa retribuzione, chiunque lo ricopra",
+      "etichetta": "stipendio",
+      "aspetto": { "forma": "tessera", "icona": "euro" },
+      "testo": "Si mette per iscritto che il ruolo ha la stessa retribuzione, chiunque lo ricopra: a parità di lavoro, parità di stipendio.",
+      "esito": "ok",
+      "effetti": { "pari": true },
+      "scena": {
+        "elementi": [
+          { "pezzo": "tavolo", "x": 30, "x2": 270 },
+          { "pezzo": "documento", "x": 150, "y": 190 },
+          { "pezzo": "persona", "chi": "giorgio", "x": 58, "posa": "indica", "espressione": "contento" },
+          { "pezzo": "persona", "chi": "marta", "x": 242, "verso": "sx", "espressione": "felice" },
+          { "pezzo": "fumetto", "simbolo": "euro", "x": 150, "y": 128 }
+        ]
+      }
+    }
+  ],
+  "regoleEsito": [
+    {
+      "id": "ferita",
+      "obiettivo": "…ma qualcuno viene umiliato",
+      "se": { "infortunio": true },
+      "esito": "infortunio",
+      "titolo": "Una ferita che non si vede",
+      "feedback": "Marta è stata umiliata davanti a tutti e nessuno l'ha difesa. Queste ferite non si vedono, ma pesano sulla salute, sulla fiducia e sulla voglia di lavorare."
+    },
+    {
+      "id": "occasione",
+      "obiettivo": "…ma un talento resta nell'ombra",
+      "se": { "quasi": true },
+      "esito": "quasi",
+      "titolo": "Un'occasione persa",
+      "feedback": "Nessuno ha voluto fare del male, ma qualcosa ha tenuto Marta fuori dalla partita. I pregiudizi spesso agiscono in silenzio: per questo servono regole chiare e attenzione."
+    },
+    {
+      "id": "incompleta",
+      "obiettivo": "…ma nessuno prende una decisione",
+      "se": { "deciso": false },
+      "esito": "incompleta",
+      "titolo": "Nessuna decisione",
+      "feedback": "Buone intenzioni, ma il ruolo non è stato assegnato! Una storia riuscita deve anche raggiungere l'obiettivo."
+    },
+    {
+      "id": "senza-parita",
+      "obiettivo": "…ma con uno stipendio più basso",
+      "se": { "pari": false },
+      "esito": "quasi",
+      "titolo": "Il ruolo giusto, lo stipendio sbagliato",
+      "feedback": "Marta ottiene il ruolo, ma con uno stipendio più basso del collega che c'era prima. Il divario retributivo di genere passa anche da qui: a parità di lavoro, parità di retribuzione."
+    },
+    {
+      "id": "equa",
+      "obiettivo": "…e vince chi lo merita",
+      "se": {},
+      "esito": "sicura",
+      "titolo": "Una scelta giusta!",
+      "feedback": "Parola a tutte e tutti, criteri chiari e stessa retribuzione per lo stesso ruolo: Marta diventa responsabile perché è la persona più preparata."
+    }
+  ],
+  "soluzioneMigliore": ["turno", "criteri", "stipendio", "decisione"],
+  "fonti": [
+    "D.Lgs. 198/2006 (Codice delle pari opportunità), artt. 25-27: divieto di discriminazione nell'accesso al lavoro e nella carriera",
+    "D.Lgs. 96/2026 (in vigore dal 7 giugno 2026), attuazione della Direttiva (UE) 2023/970: trasparenza retributiva e criteri di selezione neutri rispetto al genere",
+    "Legge 162/2021 e UNI/PdR 125:2022: certificazione della parità di genere",
+    "Convenzione ILO n. 190 su violenza e molestie nel lavoro, ratificata con Legge 4/2021 (da verificare con un consulente)",
+    "D.Lgs. 81/2008, art. 28: la valutazione dei rischi considera anche le differenze di genere"
+  ]
+}
