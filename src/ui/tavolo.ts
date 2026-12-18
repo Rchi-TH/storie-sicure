@@ -14,6 +14,10 @@ import type { Carta, RegolaEsito, RisultatoStoria, Scenario } from '../engine/ti
 import { DEFINIZIONI_GLOBALI } from '../disegni/kit';
 import { casella, medaglione, pallino, scenaFesta } from '../disegni/premi';
 import { disegnaCarta, disegnaVignetta, disegnaVignettaVuota } from '../disegni/scena';
+import { intestazione, piede } from './cornice';
+import { filiDecorativi, filoEsito } from './fili';
+import { icona } from './icone';
+import { marchioVerticale } from './marchio';
 import { nomeAmbiente } from './menu';
 import { esc } from './testo';
 import { attivaTrascinamento, type Destinazione } from './trascina';
@@ -59,12 +63,19 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario, segnale: Ab
 
   radice.innerHTML = `
     ${DEFINIZIONI_GLOBALI}
+    ${intestazione({ href: '#/livelli', testo: '← Tutti i livelli' })}
     <main class="tavolo">
-      <nav class="barra">
-        <a class="indietro" href="#/">← Tutti i livelli</a>
-        <span class="titolo-livello">${esc(scenario.titolo)} · ${esc(nomeAmbiente(scenario.ambientazione))}</span>
-      </nav>
-      <header class="intestazione" aria-live="polite"></header>
+      <!-- Cartiglio d'introduzione: si riduce a una riga dopo che la prima carta è stata posata -->
+      <section class="cartiglio" aria-labelledby="titolo-livello">
+        <p class="etichetta-maiuscola">${esc(nomeAmbiente(scenario.ambientazione))}</p>
+        <h1 id="titolo-livello">${esc(scenario.titolo)}</h1>
+        <p class="cartiglio-testo">Componi la storia: trascina o tocca le carte per riempire le vignette.</p>
+        <svg class="cartiglio-filo" viewBox="0 0 40 36" aria-hidden="true" focusable="false">
+          <path d="M20 2 V14 Q20 20 26 20 H28 Q34 20 34 26 V34" fill="none" stroke="var(--trama-amber)"
+                stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </section>
+      <section class="pannello-obiettivi" aria-live="polite" aria-label="Obiettivi del livello"></section>
 
       <section class="striscia" aria-label="Le vignette della storia"
                style="--colonne:${scenario.vignette}"></section>
@@ -75,17 +86,13 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario, segnale: Ab
         <div class="mazzo" data-mazzo></div>
       </section>
 
-      <footer class="piede">
-        <p>Questo gioco è uno strumento di sensibilizzazione e non sostituisce
-        la formazione obbligatoria sulla sicurezza sul lavoro.</p>
-        <button type="button" class="link-azzera" data-azione="azzera">Azzera i progressi</button>
-        <a class="link-azzera" href="#/galleria/${encodeURIComponent(scenario.id)}">Galleria delle scene</a>
-      </footer>
     </main>
+    ${piede(scenario.id)}
     <div class="popup" hidden></div>
   `;
 
-  const intestazione = radice.querySelector<HTMLElement>('.intestazione')!;
+  const pannelloObiettivi = radice.querySelector<HTMLElement>('.pannello-obiettivi')!;
+  const cartiglio = radice.querySelector<HTMLElement>('.cartiglio')!;
   const striscia = radice.querySelector<HTMLElement>('.striscia')!;
   const azioni = radice.querySelector<HTMLElement>('.azioni-storia')!;
   const mazzo = radice.querySelector<HTMLElement>('.mazzo')!;
@@ -174,6 +181,9 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario, segnale: Ab
     const storia = valutaStoria(scenario, sequenza);
     storiaAttuale = storia;
     const nuovaStoria = registraTentativo(storia);
+    // Il cartiglio si riduce quando la prima carta è già posata, non mentre la si trascina:
+    // così le vignette non si spostano sotto il dito durante il gesto.
+    if (sequenza.some((id) => id !== null)) cartiglio.classList.add('chiuso');
     disegnaObiettivi();
     disegnaVignette(storia);
     disegnaAzioni(storia);
@@ -215,18 +225,24 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario, segnale: Ab
     return true;
   }
 
-  /** In alto: l'obiettivo principale con la casella, sotto le varianti con i pallini. */
+  /** Pannello obiettivi: l'obiettivo principale con la casella, sotto i finali da scoprire con i pallini. */
   function disegnaObiettivi(): void {
     const principaleFatto = progressi.finali.includes(finalePrincipale.id);
-    intestazione.innerHTML = `
-      <h1 class="obiettivo-principale ${principaleFatto ? 'raggiunto' : ''} ${obiettivoNuovo === finalePrincipale.id ? 'appena' : ''}">
-        ${casella(principaleFatto)}
-        <span>${esc(scenario.obiettivo)}</span>
-        <span class="solo-lettori">${principaleFatto ? '(raggiunto)' : '(da raggiungere)'}</span>
-      </h1>
-      <ul class="obiettivi" aria-label="Altri finali da scoprire">
-        ${varianti.map((r) => htmlObiettivo(r)).join('')}
-      </ul>`;
+    pannelloObiettivi.innerHTML = `
+      <div class="blocco-obiettivo">
+        <p class="etichetta-maiuscola">${icona('spunta')}Obiettivo</p>
+        <p class="obiettivo-principale ${principaleFatto ? 'raggiunto' : ''} ${obiettivoNuovo === finalePrincipale.id ? 'appena' : ''}">
+          ${casella(principaleFatto)}
+          <span class="testo-racconto">${esc(scenario.obiettivo)}</span>
+          ${principaleFatto ? '<span class="stato-fatto">fatto</span>' : '<span class="solo-lettori">(da raggiungere)</span>'}
+        </p>
+      </div>
+      <div class="blocco-finali">
+        <p class="etichetta-maiuscola" id="etichetta-finali">${icona('bivio')}Altri finali da scoprire</p>
+        <ul class="obiettivi" aria-labelledby="etichetta-finali">
+          ${varianti.map((r) => htmlObiettivo(r)).join('')}
+        </ul>
+      </div>`;
   }
 
   function htmlObiettivo(r: RegolaEsito): string {
@@ -281,8 +297,8 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario, segnale: Ab
   /** Sotto le vignette, quando la storia è completa: rileggere il finale o svuotare. */
   function disegnaAzioni(storia: RisultatoStoria): void {
     azioni.innerHTML = storia.completa
-      ? `<button type="button" class="pulsante piccolo" data-azione="rileggi">Rileggi il finale</button>
-         <button type="button" class="pulsante piccolo secondario" data-azione="svuota">Svuota le vignette</button>`
+      ? `<button type="button" class="pulsante secondario" data-azione="rileggi">Rileggi il finale</button>
+         <button type="button" class="pulsante secondario" data-azione="svuota">Svuota le vignette</button>`
       : '';
   }
 
@@ -316,9 +332,9 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario, segnale: Ab
         ? `
         <h2 id="popup-titolo">${esc(titolo)}</h2>
         ${scenaFesta(scenario.personaggi)}
-        <p class="popup-messaggio">${esc(feedback)}</p>
+        <p class="popup-messaggio testo-racconto">${esc(feedback)}</p>
         <div class="popup-obiettivi">
-          <p class="obiettivo-riepilogo raggiunto">${casella(true)} <span>${esc(scenario.obiettivo)}</span></p>
+          <p class="obiettivo-riepilogo raggiunto">${casella(true)} <span class="testo-racconto">${esc(scenario.obiettivo)}</span> <span class="stato-fatto">fatto</span></p>
           <ul class="obiettivi">${varianti.map((r) => htmlObiettivo(r)).join('')}</ul>
         </div>
         ${invito}
@@ -330,16 +346,16 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario, segnale: Ab
         : `
         ${nuovo ? '<p class="nastro">Nuovo finale scoperto!</p>' : ''}
         <div class="popup-testata">
-          ${medaglione(esito, true, 64)}
+          ${medaglione(esito, 56)}
           <div>
             <h2 id="popup-titolo">${esc(titolo)}</h2>
-            <p class="frase-obiettivo">${pallino(esito, true)} <span>${esc(obiettivo)}</span></p>
+            <p class="frase-obiettivo">${pallino(esito, true)} <span class="testo-racconto">${esc(obiettivo)}</span></p>
           </div>
         </div>
-        <p class="popup-messaggio">${esc(feedback)}</p>
+        <p class="popup-messaggio testo-racconto">${esc(feedback)}</p>
         ${
           lezioni.length
-            ? `<h3>Cosa possiamo imparare</h3><ul class="lezioni">${lezioni.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`
+            ? `<h3>Cosa possiamo imparare</h3><ul class="lezioni testo-racconto">${lezioni.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>`
             : ''
         }
         ${invito}
@@ -348,10 +364,15 @@ export function montaTavolo(radice: HTMLElement, scenario: Scenario, segnale: Ab
           <button type="button" class="pulsante secondario" data-azione="svuota">Svuota le vignette</button>
         </div>`;
 
+    // Testata con il filo del colore dell'esito; se tutti i finali sono scoperti,
+    // fili decorativi sullo sfondo e il marchio come firma.
     popup.innerHTML = `
-      <div class="popup-finestra esito-${esito}" role="dialog" aria-modal="true" aria-labelledby="popup-titolo">
+      <div class="popup-finestra esito-${esito}${tuttiScoperti ? ' tutto-scoperto' : ''}" role="dialog" aria-modal="true" aria-labelledby="popup-titolo">
+        ${tuttiScoperti ? filiDecorativi() : ''}
+        <div class="popup-filo">${filoEsito(esito)}</div>
         <button type="button" class="popup-x" data-azione="chiudi" aria-label="Chiudi">×</button>
         ${contenuto}
+        ${tuttiScoperti ? `<div class="popup-firma">${marchioVerticale()}</div>` : ''}
       </div>`;
     popup.hidden = false;
     popup.querySelector<HTMLButtonElement>('.principale')?.focus();

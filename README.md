@@ -1,6 +1,10 @@
-# Storie Sicure
+# TRAMA.
 
-Un puzzle narrativo a vignette sulla sicurezza sul lavoro: componi la storia scegliendo e ordinando le carte, e scopri quale sequenza porta alla **storia più sicura**.
+**Ogni scelta intreccia una storia.**
+
+Un puzzle narrativo a vignette sulla sicurezza e sul benessere al lavoro: componi la storia scegliendo e ordinando le carte, e scopri quale sequenza porta alla **storia più sicura**.
+
+> Nome di lavorazione precedente: "Storie Sicure". Il repository, le cartelle e le chiavi di salvataggio mantengono il vecchio nome, così link e progressi restano validi.
 
 > Ispirato alla meccanica dei puzzle narrativi a vignette, con grafica, personaggi e testi originali.
 
@@ -8,7 +12,7 @@ Un puzzle narrativo a vignette sulla sicurezza sul lavoro: componi la storia sce
 
 ## Stato
 
-Milestone attuale: **M4, sette livelli e menu**. Il gioco si apre con un menu diviso in due sezioni, **Sicurezza** e **Comportamenti**, con sette livelli illustrati.
+Milestone attuale: **M4.5, identità TRAMA**. Il gioco ha un nuovo nome e una nuova veste (apertura, menu, intestazione, finestra del finale), mentre motore, livelli, vignette e carte sono rimasti identici. Si apre con una schermata di benvenuto (solo la prima volta) e poi con il menu diviso in **Sicurezza** e **Comportamenti**.
 
 ## I livelli
 
@@ -31,6 +35,17 @@ Trascina le carte nelle vignette, oppure toccale. Ogni vignetta si disegna in ba
 **Obiettivi.** In alto c'è l'obiettivo principale, con una casella che si spunta quando trovi la storia sicura. Sotto ci sono gli altri finali da scoprire, scritti come continuazione della frase (es. "…ma per poco non succede un incidente"). Un pallino vuoto e una sottolineatura tratteggiata indicano un finale ancora da scoprire; il pallino pieno, un finale già trovato. I progressi restano salvati nel browser e si possono azzerare dal link in fondo alla pagina.
 
 **Il finale.** Quando completi una storia si apre una finestra: festa illustrata se la storia è sicura, altrimenti cosa è successo e "Cosa possiamo imparare". Chiusa la finestra, il pulsante "Rileggi il finale" la riapre.
+
+## Identità visiva TRAMA
+
+- **Token**: tutti i colori, i caratteri, gli spazi e i raggi sono variabili CSS in `src/ui/tema.css`. Per cambiare l'aspetto (anche per un'azienda, in M5) si modificano solo questi valori. I colori degli esiti (timbri verde, giallo, rosso) e quelli di vignette e carte sono token a parte (`--esito-*`, `--gioco-*`) e non vanno cambiati con il marchio.
+- **Marchio**: `src/ui/marchio.ts` produce simbolo, wordmark "TRAMA." e payoff, tutti vettoriali. Il simbolo: linee orizzontali, due fili che si scambiano di posto al centro e un filo corto che finisce in un punto. L'SVG è anche in `public/assets/marchio/simbolo.svg`; l'icona dell'app (Intreccio a 3 fili per lato) è `public/assets/marchio/icona.svg`.
+- **Linguaggio visivo** (dalla board): fili spessi e morbidi con nodi (`src/ui/fili.ts`) e icone a tratto nodi, bivio, intreccio, attenzione, spunta (`src/ui/icone.ts`).
+- **Caratteri**: Manrope per marchio e interfaccia, Bitter per i testi del racconto (obiettivi, finali, lezioni). Entrambi inclusi nel progetto, nessun caricamento da servizi esterni.
+- **Indirizzi**: `#/` apertura (solo al primo accesso), `#/livelli` menu, `#/livello/<id>` un livello, `#/galleria/<id>` galleria delle scene.
+- **Screenshot prima/dopo** del restyling in `docs/screenshot/`.
+
+⚠️ Il simbolo è una prima costruzione e non un marchio registrato: prima del rilascio pubblico va verificata con un consulente la disponibilità del nome "TRAMA" (banche dati UIBM/EUIPO).
 
 ## Come aggiungere, togliere o riordinare i livelli
 
@@ -88,8 +103,8 @@ npm run build    # controlla i tipi e crea la versione finale in dist/
 
 ```
 src/
-  main.ts                 punto di ingresso: sceglie la schermata (menu, livello, galleria) dall'indirizzo
-  style.css               stili globali e palette
+  main.ts                 punto di ingresso: sceglie la schermata (apertura, menu, livello, galleria) dall'indirizzo
+  style.css               stile di cornice e gioco (solo variabili di tema.css)
   engine/tipi.ts          com'è fatto uno scenario
   engine/motore.ts        motore a stati: calcola la storia vignetta per vignetta
   engine/caricaScenario.ts scarica e controlla i file JSON
@@ -100,6 +115,12 @@ src/
   disegni/sfondi.ts       sfondi delle vignette, uno per ambiente
   disegni/scena.ts        compone le scene e le carte; usa le immagini se presenti
   disegni/premi.ts        casella e pallini degli obiettivi, medaglioni, scena della festa
+  ui/tema.css             token TRAMA: colori, caratteri, spazi, raggi
+  ui/marchio.ts           simbolo, wordmark e payoff
+  ui/fili.ts              fili decorativi con nodi, separatore a filo, filo-progresso, filo dell'esito
+  ui/icone.ts             icone del linguaggio visivo (nodi, bivio, intreccio, attenzione, spunta)
+  ui/cornice.ts           intestazione e piè di pagina comuni
+  ui/apertura.ts          schermata d'apertura
   ui/menu.ts              menu dei livelli con anteprime e progressi
   ui/tavolo.ts            un livello: obiettivi, vignette, mazzo, finale
   ui/galleria.ts          tutte le scene e le carte di un livello
@@ -108,7 +129,9 @@ src/
 public/
   scenari/indice.json     elenco dei livelli e sezioni del menu
   scenari/*.json          un file per livello
-  assets/font/            carattere Bitter (licenza libera SIL OFL)
+  assets/font/            caratteri Manrope e Bitter (licenza libera SIL OFL)
+  assets/marchio/         simbolo e icona dell'app (SVG)
+  manifest.webmanifest    nome e icona per l'installazione su telefono
   assets/illustrazioni/   illustrazioni jpg/png/webp (facoltative)
 .github/workflows/deploy.yml   pubblicazione automatica su GitHub Pages
 ```
@@ -116,3 +139,9 @@ public/
 ## Pubblicazione
 
 Ogni modifica caricata sul ramo `main` avvia la GitHub Action, che compila il progetto e lo pubblica su `https://<utente>.github.io/<nome-repo>/`.
+
+## Crediti
+
+- Carattere **Manrope** — Copyright 2019 The Manrope Project Authors, licenza SIL Open Font License 1.1 (`public/assets/font/OFL-Manrope.txt`).
+- Carattere **Bitter** — licenza SIL Open Font License 1.1 (`public/assets/font/OFL-Bitter.txt`).
+- Illustrazioni, personaggi e marchio: originali del progetto.

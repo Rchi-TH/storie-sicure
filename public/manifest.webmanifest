@@ -1,0 +1,13 @@
+{
+  "name": "TRAMA. — Ogni scelta intreccia una storia.",
+  "short_name": "TRAMA.",
+  "description": "Un puzzle narrativo a vignette sulla sicurezza e sul benessere al lavoro.",
+  "lang": "it",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F3E7D1",
+  "theme_color": "#F3E7D1",
+  "icons": [
+    { "src": "assets/marchio/icona.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

@@ -1,40 +1,34 @@
-// Disegni per obiettivi e finale: casella, pallini, medaglioni dei finali, scena della festa.
+// Disegni per obiettivi e finale: casella, pallini, medaglioni dei finali (cornice, con token TRAMA)
+// e scena della festa (illustrazione del kit, invariata).
 
 import type { EsitoStoria, Personaggio } from '../engine/tipi';
 import { COLORI, INK, SIMBOLI, fumetto, persona, segni } from './kit';
 
 /**
- * Casella dell'obiettivo principale: un portablocco con la casella da spuntare.
- * fatta = obiettivo raggiunto (spunta verde).
+ * Casella dell'obiettivo principale (cornice TRAMA): quadrato con angoli morbidi,
+ * spunta Ink quando l'obiettivo è raggiunto. Colori dai token CSS (currentColor = Ink).
  */
 export function casella(fatta: boolean): string {
   return `
-  <svg viewBox="0 0 42 48" class="casella ${fatta ? 'fatta' : ''}" aria-hidden="true">
-    <rect x="3" y="6" width="36" height="40" rx="5" fill="#f7ecd6" stroke="${INK}" stroke-width="3"/>
-    <rect x="13" y="2" width="16" height="9" rx="3" fill="#c99a6a" stroke="${INK}" stroke-width="3"/>
-    <rect x="11" y="20" width="20" height="18" rx="3" fill="${fatta ? '#e3efdf' : 'none'}" stroke="${INK}" stroke-width="3"/>
-    ${fatta ? `<path class="spunta" d="M13 28 l6 6 l14 -16" fill="none" stroke="${COLORI.verde}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+  <svg viewBox="0 0 24 24" class="casella ${fatta ? 'fatta' : ''}" aria-hidden="true" focusable="false">
+    <rect x="2.5" y="2.5" width="19" height="19" rx="5" fill="var(--trama-superficie)" stroke="currentColor" stroke-width="2.5"/>
+    ${fatta ? `<path class="spunta" d="M7 12.5 l3.5 3.5 l7 -8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
   </svg>`;
 }
 
-/** Colore del pallino pieno per ogni tipo di finale. */
-const COLORE_PALLINO: Record<EsitoStoria, string> = {
-  sicura: COLORI.verde,
-  quasi: COLORI.casco,
-  infortunio: COLORI.rosso,
-  incompleta: '#b7a99a',
-};
-
-/** Pallino di un obiettivo secondario: anello vuoto se da raggiungere, pieno se raggiunto. */
+/**
+ * Pallino di un obiettivo secondario: anello Ink, riempito con il colore (semantico, invariato)
+ * dell'esito quando il finale è stato scoperto.
+ */
 export function pallino(esito: EsitoStoria, raggiunto: boolean): string {
   return `
-  <svg viewBox="-12 -12 24 24" class="pallino" aria-hidden="true">
-    <circle r="9.5" fill="${COLORI.crema}" stroke="${INK}" stroke-width="2.5"/>
-    ${raggiunto ? `<circle r="5" fill="${COLORE_PALLINO[esito]}" stroke="${INK}" stroke-width="1.5"/>` : ''}
+  <svg viewBox="-12 -12 24 24" class="pallino" aria-hidden="true" focusable="false">
+    <circle r="9.5" fill="var(--trama-superficie)" stroke="currentColor" stroke-width="2.5"/>
+    ${raggiunto ? `<circle r="5.5" fill="var(--esito-${esito})" stroke="currentColor" stroke-width="1.5"/>` : ''}
   </svg>`;
 }
 
-/** Simbolo per ogni tipo di finale. */
+/** Simbolo per ogni tipo di finale (gli stessi simboli dei timbri e dei fumetti). */
 const SIMBOLO_FINALE: Record<EsitoStoria, string> = {
   sicura: 'spunta',
   quasi: 'attenzione',
@@ -42,17 +36,12 @@ const SIMBOLO_FINALE: Record<EsitoStoria, string> = {
   incompleta: 'dubbio',
 };
 
-/** Medaglione di un finale: colorato se scoperto, grigio con "?" se ancora da scoprire. */
-export function medaglione(esito: EsitoStoria, scoperto: boolean, dimensione = 34): string {
-  const contenuto = scoperto
-    ? `<g transform="scale(0.85)">${SIMBOLI[SIMBOLO_FINALE[esito]]}</g>`
-    : `<text x="0" y="8" text-anchor="middle" font-size="22" font-weight="600" fill="${INK}" opacity="0.4"
-             font-family="Bitter, Georgia, serif">?</text>`;
+/** Medaglione di un finale, per la testata della finestra del finale. */
+export function medaglione(esito: EsitoStoria, dimensione = 56): string {
   return `
-  <svg viewBox="-24 -24 48 48" width="${dimensione}" height="${dimensione}" aria-hidden="true">
-    <circle r="21" fill="${scoperto ? COLORI.crema : 'rgba(255,250,240,0.35)'}" stroke="${INK}" stroke-width="3"
-            ${scoperto ? '' : 'stroke-dasharray="5 4" opacity="0.6"'}/>
-    ${contenuto}
+  <svg viewBox="-24 -24 48 48" width="${dimensione}" height="${dimensione}" class="medaglione" aria-hidden="true" focusable="false">
+    <circle r="21" fill="var(--trama-superficie)" stroke="currentColor" stroke-width="2.5"/>
+    <g transform="scale(0.85)">${SIMBOLI[SIMBOLO_FINALE[esito]]}</g>
   </svg>`;
 }
 

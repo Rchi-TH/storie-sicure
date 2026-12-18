@@ -1,16 +1,20 @@
-// Punto di ingresso del gioco.
+// Punto di ingresso di TRAMA.
 // Decide quale schermata mostrare in base all'indirizzo (la parte dopo #):
-//   #/                    → menu dei livelli
+//   #/                    → apertura (solo la prima volta; poi si va dritti ai livelli)
+//   #/livelli             → menu dei livelli
 //   #/livello/<id>        → un livello
 //   #/galleria/<id>       → tutte le scene di un livello (per chi scrive e chi illustra)
 // Usare l'indirizzo permette di tornare indietro con il pulsante del browser
 // e di condividere il link diretto a un livello.
 
+import './ui/tema.css';
 import './style.css';
 import { caricaIndice, type Indice } from './engine/indice';
 import { caricaScenario } from './engine/caricaScenario';
 import type { Scenario } from './engine/tipi';
+import { aperturaGiaVista, montaApertura } from './ui/apertura';
 import { montaGalleria } from './ui/galleria';
+import { simbolo, NOME, PAYOFF } from './ui/marchio';
 import { montaMenu } from './ui/menu';
 import { montaTavolo } from './ui/tavolo';
 
@@ -20,6 +24,8 @@ if (!app) {
   throw new Error('Elemento #app non trovato in index.html');
 }
 const radice: HTMLElement = app;
+
+const TITOLO_BASE = `${NOME} — ${PAYOFF}`;
 
 // Livelli già scaricati: non serve scaricarli di nuovo a ogni cambio di schermata.
 const scenari = new Map<string, Scenario>();
@@ -37,6 +43,22 @@ async function livello(id: string): Promise<Scenario> {
   return scenario;
 }
 
+/** Caricamento: il simbolo si disegna linea per linea. */
+function mostraCaricamento(testo: string): void {
+  radice.innerHTML = `
+    <div class="caricamento" role="status">
+      ${simbolo('simbolo', true, true)}
+      <p>${testo}</p>
+    </div>`;
+}
+
+/** Fa ripartire la dissolvenza di 200 ms a ogni cambio di schermata. */
+function dissolvenza(): void {
+  radice.classList.remove('schermata');
+  void radice.offsetWidth; // forza il browser a "dimenticare" l'animazione precedente
+  radice.classList.add('schermata');
+}
+
 async function mostra(): Promise<void> {
   controllore.abort();
   controllore = new AbortController();
@@ -48,17 +70,29 @@ async function mostra(): Promise<void> {
 
   try {
     if ((schermata === 'livello' || schermata === 'galleria') && id) {
-      radice.innerHTML = '<p class="caricamento">Sto preparando il livello…</p>';
+      mostraCaricamento('Sto preparando la storia…');
       const scenario = await livello(id);
       if (segnale.aborted) return; // nel frattempo il giocatore ha cambiato schermata
-      document.title = `${scenario.titolo} · Storie Sicure`;
+      document.title = `${scenario.titolo} · ${NOME}`;
+      dissolvenza();
       if (schermata === 'galleria') montaGalleria(radice, scenario);
       else montaTavolo(radice, scenario, segnale);
       return;
     }
 
+    // Apertura: solo al primo accesso. Dopo, #/ porta direttamente ai livelli.
+    if (schermata !== 'livelli') {
+      if (!aperturaGiaVista()) {
+        document.title = TITOLO_BASE;
+        dissolvenza();
+        montaApertura(radice, segnale);
+        return;
+      }
+      history.replaceState(null, '', '#/livelli');
+    }
+
     // Menu: scarica l'indice e tutti i livelli (servono anteprime e progressi).
-    radice.innerHTML = '<p class="caricamento">Sto aprendo il libro delle storie…</p>';
+    mostraCaricamento('Sto aprendo le storie…');
     indice ??= await caricaIndice();
     const ids = indice.sezioni.flatMap((s) => s.livelli);
     await Promise.all(
@@ -69,7 +103,8 @@ async function mostra(): Promise<void> {
       ),
     );
     if (segnale.aborted) return;
-    document.title = indice.titolo;
+    document.title = TITOLO_BASE;
+    dissolvenza();
     montaMenu(radice, indice, scenari, errori);
   } catch (errore) {
     mostraErrore(errore);
@@ -83,7 +118,7 @@ function mostraErrore(errore: unknown): void {
     <div class="errore">
       <h1>Ops, qualcosa non va</h1>
       <p></p>
-      <p><a href="#/">Torna al menu</a></p>
+      <p><a class="link" href="#/livelli">Torna ai livelli</a></p>
     </div>`;
   radice.querySelector('.errore p')!.textContent = messaggio;
   console.error(errore);

@@ -1,0 +1,120 @@
+/* ============================================================
+   src/ui/tema.css — token TRAMA (sovrascrivibili in M5)
+   Tutti i colori, i caratteri, gli spazi e i raggi vivono qui.
+   Nessun altro file scrive colori o caratteri a mano.
+   Contrasti calcolati (WCAG 2.1) sullo sfondo Paper #F3E7D1.
+   ============================================================ */
+
+/* ---------- Caratteri (inclusi in locale, licenza SIL OFL) ---------- */
+
+/* Manrope: marchio e interfaccia — public/assets/font/OFL-Manrope.txt */
+@font-face {
+  font-family: 'Manrope';
+  src: url('/assets/font/manrope-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/assets/font/manrope-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/assets/font/manrope-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Manrope';
+  src: url('/assets/font/manrope-latin-800-normal.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Bitter: testi del racconto (obiettivi, finali, lezioni) e gioco — public/assets/font/OFL-Bitter.txt */
+@font-face {
+  font-family: 'Bitter';
+  src: url('/assets/font/bitter-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bitter';
+  src: url('/assets/font/bitter-latin-400-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Bitter';
+  src: url('/assets/font/bitter-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---------- Colori TRAMA (brief) ---------- */
+  --trama-ink: #563F43;              /* 7,84:1 — testi, marchio, bordi, icone, focus */
+  --trama-paper: #F3E7D1;            /* sfondo principale */
+  --trama-amber: #E6B33F;            /* solo riempimenti, con testo Ink sopra (4,98:1) */
+  --trama-terracotta: #D77966;       /* solo decorazione e fili, mai testo */
+  --trama-sage: #8EAD9A;             /* solo decorazione e fili, mai testo */
+  --trama-taupe: #A99483;            /* divisori, stati disabilitati, mai testo */
+
+  /* Varianti scure per il testo (proposte nelle istruzioni: le originali non reggono 4,5:1) */
+  --trama-taupe-testo: #6E5A4C;      /* 5,31:1 — testi secondari */
+  --trama-terracotta-testo: #9C4A3A; /* 4,97:1 — etichette d'impatto, link */
+  --trama-sage-testo: #426A54;       /* 5,02:1 — etichette "fatto", "scoperto" */
+
+  --trama-superficie: #FBF5EA;       /* pannelli un tono sopra Paper */
+
+  /* Derivati per gli stati (stessa famiglia di colore) */
+  --trama-amber-hover: #DEAD3D;      /* hover del pulsante principale: più scuro ma testo Ink ancora 4,64:1 */
+  --trama-velo: rgba(86, 63, 67, 0.45);   /* sfondo scuro dietro la finestra del finale */
+  --trama-ombra: rgba(86, 63, 67, 0.16);  /* ombre leggere di schede e finestre */
+  --trama-disabilitato-testo: rgba(86, 63, 67, 0.7);
+
+  /* ---------- Caratteri ---------- */
+  --trama-font: 'Manrope', system-ui, sans-serif;
+  --trama-font-racconto: 'Bitter', Georgia, serif;
+  --trama-h1: clamp(2rem, 5vw, 2.5rem);       /* 32–40 px */
+  --trama-h2: clamp(1.375rem, 3vw, 1.75rem);  /* 22–28 px */
+  --trama-h3: 1.125rem;                        /* 18 px */
+  --trama-body: 1rem;                          /* 16 px */
+  --trama-piccolo: 0.875rem;                   /* 14 px: minimo per i testi dell'interfaccia */
+  --trama-label: 0.8125rem;                    /* 13 px: solo etichette in maiuscoletto */
+
+  /* ---------- Raggi, spazi, linee ---------- */
+  --trama-radius-sm: 8px;
+  --trama-radius-md: 12px;
+  --trama-radius-lg: 16px;
+  --trama-space-1: 4px;
+  --trama-space-2: 8px;
+  --trama-space-3: 12px;
+  --trama-space-4: 16px;
+  --trama-space-6: 24px;
+  --trama-space-8: 32px;
+  --trama-filo: 4px;               /* spessore delle linee decorative */
+  --trama-tocco: 44px;             /* bersaglio minimo per tocco */
+
+  /* ---------- Colori semantici degli esiti (INVARIATI: timbri, pallini, fili di stato) ---------- */
+  --esito-sicura: #79b38a;
+  --esito-quasi: #f3c84b;
+  --esito-infortunio: #d9675b;
+  --esito-incompleta: #b7a99a;
+
+  /* ---------- Gioco: vignette, carte, mazzo (INVARIATI rispetto a prima del restyling) ---------- */
+  --gioco-inchiostro: #6e4b4f;
+  --gioco-inchiostro-chiaro: #a0817a;
+  --gioco-evidenzia-vignetta: rgba(243, 200, 75, 0.25);
+  --gioco-mazzo-sopra: rgba(255, 250, 240, 0.45);
+  --gioco-ombra-fantasma: rgba(80, 50, 40, 0.25);
+}

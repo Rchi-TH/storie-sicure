@@ -6,6 +6,7 @@
 import type { Scenario, Stato } from '../engine/tipi';
 import { DEFINIZIONI_GLOBALI } from '../disegni/kit';
 import { disegnaCarta, disegnaVignetta } from '../disegni/scena';
+import { intestazione, piede } from './cornice';
 import { esc } from './testo';
 
 const BASE = import.meta.env.BASE_URL;
@@ -53,15 +54,17 @@ export function montaGalleria(radice: HTMLElement, scenario: Scenario): void {
 
   radice.innerHTML = `
     ${DEFINIZIONI_GLOBALI}
+    ${intestazione({ href: `#/livello/${encodeURIComponent(scenario.id)}`, testo: '← Torna al livello' })}
     <main class="galleria">
-      <nav class="barra"><a class="indietro" href="#/livello/${encodeURIComponent(scenario.id)}">← Torna al livello</a></nav>
-      <h1>Galleria delle scene: ${esc(scenario.titolo)}</h1>
-      <p>Tutte le vignette possibili del livello (${n}) e le carte (${scenario.carte.length}).
+      <p class="etichetta-maiuscola">Galleria delle scene</p>
+      <h1>${esc(scenario.titolo)}</h1>
+      <p class="galleria-intro">Tutte le vignette possibili del livello (${n}) e le carte (${scenario.carte.length}).
       Sotto ogni scena c'è il nome di file suggerito per un'illustrazione: vignette 900×990 px (jpg o webp),
       carte 354×390 px (png o webp con sfondo trasparente).</p>
       <h2>Vignette</h2>
       <div class="griglia-galleria">${voci.join('')}</div>
       <h2>Carte</h2>
       <div class="griglia-carte">${carte}</div>
-    </main>`;
+    </main>
+    ${piede()}`;
 }
